@@ -1,0 +1,29 @@
+{
+ "weights": {
+  "ethxgaze": 0.0,
+  "mpiifacegaze": 0.0,
+  "eyetrax": 1.0
+ },
+ "results": {
+  "ethxgaze": {
+   "mean_cm": null,
+   "clicks_scored": 0,
+   "mean_deg": null
+  },
+  "mpiifacegaze": {
+   "mean_cm": null,
+   "clicks_scored": 0,
+   "mean_deg": null
+  },
+  "eyetrax": {
+   "mean_cm": 4.516741496882383,
+   "clicks_scored": 11,
+   "mean_deg": 4.305050525898145
+  },
+  "combined": {
+   "mean_cm": 4.516741496882383,
+   "clicks_scored": 11,
+   "mean_deg": 4.305050525898145
+  }
+ }
+}

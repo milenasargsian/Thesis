@@ -1,0 +1,22 @@
+# Python 3.10+ (ptgaze 0.3.0 needs it). Use a fresh virtual environment.
+numpy
+scipy
+pandas
+scikit-learn
+matplotlib
+opencv-python
+omegaconf
+torch            # CPU build is enough for everything except UniGaze-H; use a CUDA build if you have a GPU
+ptgaze>=0.3.0    # ETH-XGaze + MPIIFaceGaze models, MediaPipe landmarks, head-pose normalisation
+unigaze>=0.1.3   # UniGaze (weights are pulled from Hugging Face on first use; licence: non-commercial)
+eyetrax>=0.4.0   # EyeTrax (MediaPipe + regression)
+
+# L2CS-Net is not on PyPI. Install the maintained fork:
+#   pip install git+https://github.com/edavalosanaya/L2CS-Net.git@main
+# and download L2CSNet_gaze360.pkl from the Google Drive link in the L2CS-Net README into models/
+
+# Streamlit interface (app_streamlit.py)
+streamlit>=1.40
+streamlit-webrtc>=0.60
+streamlit-image-coordinates>=0.1.9
+av

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gaze data collection</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; }
+  html, body { margin: 0; height: 100%; background: #111; color: #eee; font-family: system-ui, sans-serif; overflow: hidden; }
+  #setup { max-width: 560px; margin: 4vh auto; padding: 0 20px; overflow-y: auto; max-height: 92vh; }
+  h1 { font-size: 1.4rem; } label { display: block; margin: 10px 0 2px; font-size: .9rem; color: #bbb; }
+  input, select { width: 100%; padding: 8px; font-size: 1rem; box-sizing: border-box; background: #222; color: #eee; border: 1px solid #555; border-radius: 6px; }
+  .row { display: flex; gap: 10px; } .row > div { flex: 1; }
+  button { margin-top: 18px; padding: 12px 20px; font-size: 1.05rem; border: 0; border-radius: 8px; background: #3b82f6; color: white; cursor: pointer; }
+  button:disabled { background: #555; cursor: not-allowed; }
+  .hint { font-size: .85rem; color: #999; line-height: 1.4; }
+  #stage { position: fixed; inset: 0; display: none; background: #1a1a1a; }
+  #hud { position: absolute; top: 8px; left: 12px; font-size: .85rem; color: #aaa; pointer-events: none; }
+  #dot { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+         border: 3px solid #ef4444; background: radial-gradient(circle, #fff 0 3px, rgba(239,68,68,.25) 4px); cursor: pointer; }
+  #dot.hit { border-color: #22c55e; }
+  #msg { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; font-size: 1.3rem; padding: 40px; }
+  video#cam { position: fixed; right: 8px; bottom: 8px; width: 160px; opacity: .5; transform: scaleX(-1); border-radius: 6px; z-index: 5; }
+</style>
+</head>
+<body>
+<div id="setup">
+  <h1>Webcam gaze data collection</h1>
+  <p class="hint">You will click on dots. <b>Look at the centre of each dot while you click it.</b>
+     Sit about 50-65 cm from the screen with your face fully visible. Use Chrome and allow the camera.</p>
+  <div class="row">
+    <div><label>Participant ID</label><input id="participant" value="p1"></div>
+    <div><label>Session label (free text)</label><input id="label" placeholder="e.g. window light"></div>
+  </div>
+  <div class="row">
+    <div><label>Lighting</label><select id="lighting"><option>normal</option><option>bright</option><option>dim</option></select></div>
+    <div><label>Glasses</label><select id="glasses"><option>no</option><option>yes</option></select></div>
+    <div><label>Head</label><select id="head"><option>still</option><option>moving</option></select></div>
+  </div>
+  <div class="row">
+    <div><label>Screen width (cm)</label><input id="wcm" type="number" step="0.1" value="34.5"></div>
+    <div><label>Screen height (cm)</label><input id="hcm" type="number" step="0.1" value="19.4"></div>
+    <div><label>Eye-screen distance (cm)</label><input id="dcm" type="number" step="1" value="60"></div>
+  </div>
+  <p class="hint">Measure the visible screen area with a ruler: the cm error in the thesis depends on these numbers.
+     "Head: moving" means you slightly turn and shift your head between clicks.</p>
+  <div class="row">
+    <div><label>Calibration rounds (9 dots each)</label><input id="rounds" type="number" min="1" max="4" value="2"></div>
+    <div><label>Test points</label><input id="ntest" type="number" min="5" max="60" value="20"></div>
+  </div>
+  <div class="row">
+    <div><label>Long-session probes: minutes (0 = off)</label><input id="probemin" type="number" min="0" max="30" value="0"></div>
+    <div><label>Seconds between probe dots</label><input id="probeevery" type="number" min="8" max="120" value="20"></div>
+  </div>
+  <p class="hint">Probe mode measures calibration drift: after the test dots the page asks you to work normally (read, look
+     around, shift in your chair) and shows one dot every few seconds, with a beep. Try 8 minutes.</p>
+  <label><input type="checkbox" id="usewg" checked style="width:auto"> Also run WebGazer in the browser (compared as one of the models)</label>
+  <button id="start" disabled>Loading camera...</button>
+  <p id="status" class="hint"></p>
+</div>
+
+<div id="stage"><div id="hud"></div><div id="dot"></div><div id="msg"></div></div>
+<video id="cam" autoplay muted playsinline></video>
+
+<script src="https://webgazer.cs.brown.edu/webgazer.js" onerror="window.__noWG = true"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const GRID = [0.08, 0.5, 0.92];
+const WINDOW_BEFORE_MS = 600, WINDOW_AFTER_MS = 150, NEXT_DOT_DELAY_MS = 350, BUF_MAX = 14, TICK_MS = 66;
+
+let stream, video = $("cam"), ring = [], session = null, wgBuf = [], useWG = false;
+let plan = [], planPos = 0, clickIdx = 0, pending = false, tickTimer;
+
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+  let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+async function initCamera() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: "user" }, audio: false });
+    video.srcObject = stream; await video.play();
+    $("start").disabled = false; $("start").textContent = "Start (goes fullscreen)";
+    $("status").textContent = `Camera ${video.videoWidth}x${video.videoHeight} ready.`;
+  } catch (e) { $("status").textContent = "Camera error: " + e.message + " (use Chrome on http://localhost)"; }
+}
+
+function startTick() {
+  tickTimer = setInterval(async () => {
+    if (video.readyState < 2) return;
+    try { const bmp = await createImageBitmap(video); ring.push({ t: performance.now(), bmp });
+          while (ring.length > BUF_MAX) ring.shift().bmp.close(); } catch (_) {}
+  }, TICK_MS);
+}
+
+async function encode(entry) {
+  const c = document.createElement("canvas"); c.width = entry.bmp.width; c.height = entry.bmp.height;
+  c.getContext("2d").drawImage(entry.bmp, 0, 0);
+  return new Promise(res => c.toBlob(b => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); }, "image/jpeg", 0.9));
+}
+
+function buildPlan(rounds, ntest, seed, probeMin, probeEvery) {
+  const p = [];
+  for (let r = 0; r < rounds; r++) {
+    const ids = [...Array(9).keys()];
+    const R = rng(seed + r); ids.sort(() => R() - 0.5);          // shuffled order each round
+    for (const g of ids) p.push({ phase: "calib", grid_id: g, u: GRID[g % 3], v: GRID[Math.floor(g / 3)] });
+  }
+  const R = rng(seed + 99); let prev = { u: 0.5, v: 0.5 };
+  while (p.filter(x => x.phase === "test").length < ntest) {
+    const u = 0.06 + 0.88 * R(), v = 0.08 + 0.84 * R();
+    if (Math.hypot((u - prev.u) * 1.7, v - prev.v) < 0.35) continue;  // force real eye movements between targets
+    p.push({ phase: "test", grid_id: -1, u, v }); prev = { u, v };
+  }
+  const nProbe = probeMin > 0 ? Math.floor(probeMin * 60 / probeEvery) : 0;     // timed dots for the drift study
+  const Rp = rng(seed + 7);
+  for (let i = 0; i < nProbe; i++) p.push({ phase: "probe", grid_id: -1, u: 0.06 + 0.88 * Rp(), v: 0.08 + 0.84 * Rp(), wait_s: probeEvery });
+  return p;
+}
+
+let audioCtx = null;
+function beep() {
+  try { audioCtx = audioCtx || new AudioContext(); const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.frequency.value = 880; g.gain.value = 0.15; o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.14); } catch (_) {}
+}
+
+function showDot() {
+  if (planPos >= plan.length) return finish();
+  const t = plan[planPos], d = $("dot");
+  if (t.wait_s && !t._waited) {                      // long-session mode: work normally, then a dot appears with a beep
+    t._waited = true; d.style.display = "none"; pending = true;
+    const m = $("msg"), nProbe = plan.filter(x => x.phase === "probe").length, k = plan.filter((x, i) => x.phase === "probe" && i <= planPos).length;
+    m.style.display = "flex"; const end = performance.now() + t.wait_s * 1000;
+    const tick = setInterval(() => { const left = Math.max(0, Math.ceil((end - performance.now()) / 1000));
+      m.innerHTML = `Long-session phase ${k}/${nProbe}: work normally - read, look around, shift in your chair.<br>A dot appears in ${left} s (with a beep). Look at it and click it.`;
+      if (left <= 0) { clearInterval(tick); m.style.display = "none"; beep(); showDot(); } }, 250);
+    return;
+  }
+  d.classList.remove("hit");
+  d.style.left = (t.u * innerWidth) + "px"; d.style.top = (t.v * innerHeight) + "px";
+  d.style.display = "block"; pending = false;
+  const nCal = plan.filter(x => x.phase === "calib").length, nTest = plan.filter(x => x.phase === "test").length;
+  $("hud").textContent = t.phase === "calib" ? `Calibration ${planPos + 1}/${nCal}` :
+    t.phase === "test" ? `Test ${planPos - nCal + 1}/${nTest}` : `Probe ${planPos - nCal - nTest + 1}/${plan.length - nCal - nTest}`;
+  if (useWG && window.webgazer) {   // WebGazer learns from calibration clicks only, never from test clicks
+    try { t.phase === "calib" ? webgazer.addMouseEventListeners() : webgazer.removeMouseEventListeners(); } catch (_) {}   // no learning during test/probe dots
+  }
+}
+
+async function onDotClick(ev) {
+  if (pending) return; pending = true;
+  const t = plan[planPos], tClick = performance.now(), d = $("dot");
+  d.classList.add("hit");
+  const rect = d.getBoundingClientRect();
+  const click = { u: ev.clientX / innerWidth, v: ev.clientY / innerHeight,
+                  off_px: Math.hypot(ev.clientX - (rect.left + rect.width / 2), ev.clientY - (rect.top + rect.height / 2)) };
+  await new Promise(r => setTimeout(r, WINDOW_AFTER_MS));
+  const sel = ring.filter(e => e.t >= tClick - WINDOW_BEFORE_MS && e.t <= tClick + WINDOW_AFTER_MS);
+  const frames = [];
+  for (const e of sel) frames.push({ dt: Math.round(e.t - tClick), jpg: await encode(e) });
+  let wg = null;
+  const w = wgBuf.filter(s => s.t >= tClick - WINDOW_BEFORE_MS && s.t <= tClick + WINDOW_AFTER_MS);
+  if (w.length) { const med = a => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)];
+                  wg = { x: med(w.map(s => s.x)), y: med(w.map(s => s.y)), n: w.length }; }
+  const body = { session, idx: clickIdx++, phase: t.phase, grid_id: t.grid_id, target: { u: t.u, v: t.v }, click,
+                 viewport: { w: innerWidth, h: innerHeight }, t_ms: Math.round(tClick), frames, webgazer: wg };
+  fetch("/api/click", { method: "POST", body: JSON.stringify(body) }).catch(e => console.error(e));
+  d.style.display = "none"; planPos++;
+  setTimeout(showDot, NEXT_DOT_DELAY_MS - WINDOW_AFTER_MS);
+}
+
+async function start() {
+  $("start").disabled = true;
+  useWG = $("usewg").checked && !window.__noWG && window.webgazer;
+  if ($("usewg").checked && !useWG) $("status").textContent = "WebGazer could not be loaded (offline?) - continuing without it.";
+  beep();                                            // unlock audio inside the click gesture
+  const meta = { interface: "html", probe_minutes: +$("probemin").value, probe_every_s: +$("probeevery").value,
+    participant: $("participant").value, label: $("label").value,
+    conditions: { lighting: $("lighting").value, glasses: $("glasses").value, head: $("head").value },
+    screen: { w_cm: +$("wcm").value, h_cm: +$("hcm").value, dist_cm: +$("dcm").value, css_w: screen.width, css_h: screen.height, dpr: devicePixelRatio },
+    camera: { w: video.videoWidth, h: video.videoHeight }, webgazer: !!useWG, started: new Date().toISOString(), ua: navigator.userAgent };
+  const r = await (await fetch("/api/session", { method: "POST", body: JSON.stringify(meta) })).json();
+  session = r.session;
+  if (useWG) {
+    try { webgazer.setRegression("ridge").setGazeListener(d => { if (d) wgBuf.push({ t: performance.now(), x: d.x, y: d.y });
+            if (wgBuf.length > 400) wgBuf.shift(); }).saveDataAcrossSessions(false);
+          await webgazer.begin();
+          for (const f of ["showVideoPreview", "showPredictionPoints", "showFaceOverlay", "showFaceFeedbackBox"]) { try { webgazer[f](false); } catch (_) {} }
+          const wv = document.getElementById("webgazerVideoContainer"); if (wv) wv.style.display = "none";
+    } catch (e) { console.error(e); useWG = false; }
+  }
+  try { await document.documentElement.requestFullscreen(); } catch (_) {}
+  await new Promise(r => setTimeout(r, 800));        // let the viewport settle after the fullscreen switch
+  $("setup").style.display = "none"; $("stage").style.display = "block";
+  const seed = Math.floor(Math.random() * 1e6);
+  plan = buildPlan(+$("rounds").value, +$("ntest").value, seed, +$("probemin").value, +$("probeevery").value); planPos = 0; clickIdx = 0;
+  startTick(); showDot();
+}
+
+function finish() {
+  clearInterval(tickTimer); $("dot").style.display = "none";
+  const m = $("msg"); m.style.display = "flex";
+  m.innerHTML = `Done - ${clickIdx} clicks saved in <code>data/${session}</code>.<br>You can close this tab (press Esc to leave fullscreen).`;
+  try { if (useWG) webgazer.end(); } catch (_) {}
+}
+
+$("dot").addEventListener("click", onDotClick);
+$("start").addEventListener("click", start);
+initCamera();
+</script>
+</body>
+</html>

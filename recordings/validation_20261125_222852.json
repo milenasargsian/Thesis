@@ -1,0 +1,29 @@
+{
+ "weights": {
+  "ethxgaze": 0.4128405947374256,
+  "mpiifacegaze": 0.5194925158453287,
+  "eyetrax": 0.06766688941724573
+ },
+ "results": {
+  "ethxgaze": {
+   "mean_cm": 2.5656678852248516,
+   "clicks_scored": 12,
+   "mean_deg": 2.4485406873268896
+  },
+  "mpiifacegaze": {
+   "mean_cm": 2.1368748030861022,
+   "clicks_scored": 12,
+   "mean_deg": 2.0397030322826755
+  },
+  "eyetrax": {
+   "mean_cm": 15.777202124772051,
+   "clicks_scored": 12,
+   "mean_deg": 14.732602777503677
+  },
+  "combined": {
+   "mean_cm": 2.2601964644908477,
+   "clicks_scored": 12,
+   "mean_deg": 2.1573085993866368
+  }
+ }
+}
