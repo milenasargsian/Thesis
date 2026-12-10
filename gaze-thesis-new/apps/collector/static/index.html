@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaze Study</title>
+<style>
+  :root { --bg: #303236; --panel: #3a3d42; --line: #50545b; --text: #eceef1; --muted: #a7acb4;
+          --dot: #ffffff; --accent: #4da3ff; --bad: #ff6b6b; --ok: #3ecf8e; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; cursor: default; }
+  .hidden { display: none !important; }
+  .screen { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px;
+          width: min(860px, 100%); max-height: calc(100vh - 32px); overflow: auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 0 0 8px; }
+  p { margin: 6px 0; } .muted { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: 1fr 320px; gap: 24px; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  label { display: block; color: var(--muted); font-size: 12px; margin: 10px 0 4px; }
+  input { width: 100%; font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line);
+          background: var(--bg); color: var(--text); }
+  button { font: inherit; border: 0; border-radius: 8px; padding: 9px 16px; background: #2b6cf6; color: #fff; cursor: pointer; }
+  #preview { width: 100%; aspect-ratio: 4 / 3; background: #000; border-radius: 8px; transform: scaleX(-1); object-fit: cover; }
+  .key { display: inline-block; border: 1px solid var(--line); border-radius: 5px; padding: 0 7px; font-weight: 600; }
+  #warn { color: var(--bad); font-size: 13px; min-height: 20px; }
+
+  /* the fixation dot: 22 px disc, small letter inside that can only be read when looking straight at it */
+  #dot { position: fixed; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
+         background: var(--dot); display: grid; place-items: center; z-index: 10; }
+  #dot::before { content: ""; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #000; }
+  #dot.letter::before { display: none; }
+  #dot span { color: #000; font: 700 11px/1 ui-monospace, monospace; }
+  #dot.wrong { background: var(--bad); }
+  #progress { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); color: var(--muted);
+              font-size: 12px; pointer-events: none; }
+  #filler { max-width: 760px; font-size: 18px; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<!-- 1. setup -->
+<div class="screen" id="s-setup">
+  <div class="card">
+    <h1>Gaze study: setup</h1>
+    <p class="muted">Fill in once per participant. Measure the screen and the distance with a ruler if you can.</p>
+    <div class="grid">
+      <div>
+        <label>Participant ID</label><input id="pid" value="p01">
+        <div class="row">
+          <div><label>Screen diagonal (inches)</label><input id="diag" type="number" step="0.1" value="15.6"></div>
+          <div><label>Screen width (cm)</label><input id="wcm" type="number" step="0.1"></div>
+          <div><label>Screen height (cm)</label><input id="hcm" type="number" step="0.1"></div>
+        </div>
+        <div class="row">
+          <div><label>Eye to screen (cm)</label><input id="dist" type="number" value="60"></div>
+          <div><label>Camera above screen edge (cm)</label><input id="camabove" type="number" step="0.1" value="0.8"></div>
+          <div><label>Drift blocks</label><input id="blocks" type="number" value="3" min="0" max="6"></div>
+        </div>
+        <div class="row">
+          <div><label>Pause between drift blocks (s)</label><input id="filler_s" type="number" value="60"></div>
+          <div><label>Conditions (e.g. lighting)</label><input id="cond" value="indoor, ceiling light"></div>
+          <div><label>Glasses</label><input id="glasses" value="no"></div>
+        </div>
+        <p class="muted" style="margin-top:14px">Face evenly lit, no window behind you, laptop on a table, about an arm's length away.
+          The page goes full screen; do not resize or switch windows during the session.</p>
+        <div id="warn"></div>
+        <button id="go">Start (full screen)</button>
+      </div>
+      <div><img id="preview" alt="camera"><p class="muted" id="camfps">Waiting for the camera...</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. instruction screens -->
+<div class="screen hidden" id="s-info"><div class="card" style="width:min(640px,100%)"><h2 id="info-title"></h2><div id="info-body"></div>
+  <p class="muted" style="margin-top:16px">Press <span class="key">Space</span> to begin.</p></div></div>
+
+<!-- 3. filler between drift blocks -->
+<div class="screen hidden" id="s-filler"><div><p class="muted" id="filler-timer"></p><div id="filler"></div></div></div>
+
+<div id="dot" class="hidden"><span></span></div>
+<div id="progress"></div>
+
+<script>
+// ---------------------------------------------------------------- protocol settings
+const CALIB = grid([0.1, 0.5, 0.9]);                       // 9 calibration dots
+const VAL = grid([0.2, 0.4, 0.6, 0.8]);                    // 16 validation dots, never on a calibration spot
+const PROBE = [[0.5, 0.5], [0.3, 0.3], [0.7, 0.3], [0.3, 0.7], [0.7, 0.7]];   // 5 dots per drift block
+const LETTERS = "EFHKLNTXZ";
+const LETTER_AFTER_MS = 900;      // the letter appears after the eyes have settled
+const TIMEOUT_MS = 4000;          // no correct key within this time -> dot is invalid and repeated once
+const GAP_MS = 250;
+const FILLER_TEXT = `Eye trackers that use an ordinary webcam are cheap and easy to set up, but they are less accurate
+  than research devices. This study compares several of them. For the next minute, simply read this text at your own pace
+  and sit as you normally would. Small changes in posture are expected and are part of what we measure: over a long
+  session people lean, turn and move closer or further away, and a good tracker should cope with that. When the dots
+  come back, look at each one and press the letter you see inside it.`;
+
+function grid(v) { const g = []; for (const y of v) for (const x of v) g.push([x, y]); return g; }
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------------- server link
+const ws = new WebSocket(`ws://${location.host}/ws`);
+const waiters = {};
+ws.onmessage = e => {
+  const m = JSON.parse(e.data);
+  if (m.type === "preview") { $("preview").src = "data:image/jpeg;base64," + m.jpg; $("camfps").textContent = `Camera: ${m.fps} fps`; }
+  else if (waiters[m.type]) { waiters[m.type](m); delete waiters[m.type]; }
+};
+const waitFor = t => new Promise(r => { waiters[t] = r; });
+const send = o => ws.send(JSON.stringify(o));
+const log = ev => send({ type: "event", event: ev });
+
+// ---------------------------------------------------------------- screen size helpers
+function fillSize() {
+  const d = +$("diag").value, r = screen.width / screen.height;
+  const w = d * 2.54 * r / Math.sqrt(1 + r * r);
+  $("wcm").value = w.toFixed(1); $("hcm").value = (w / r).toFixed(1);
+}
+$("diag").oninput = fillSize; fillSize();
+
+// ---------------------------------------------------------------- one fixation dot
+function showScreen(id) { for (const s of document.querySelectorAll(".screen")) s.classList.toggle("hidden", s.id !== id); }
+
+async function runDot(id, phase, block, fx, fy) {
+  const el = $("dot"), x = fx * innerWidth, y = fy * innerHeight;
+  el.className = ""; el.querySelector("span").textContent = "";
+  el.style.left = x + "px"; el.style.top = y + "px";
+  log({ type: "dot_on", dot: id, phase, block, u: fx, v: fy, x_px: x, y_px: y, vw: innerWidth, vh: innerHeight });
+  await sleep(LETTER_AFTER_MS);
+  const letter = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+  el.classList.add("letter"); el.querySelector("span").textContent = letter;
+  log({ type: "letter_on", dot: id, letter });
+  const valid = await new Promise(resolve => {
+    const timer = setTimeout(() => { document.removeEventListener("keydown", onKey); resolve(false); }, TIMEOUT_MS);
+    function onKey(e) {
+      if (e.key.length !== 1) return;
+      const correct = e.key.toUpperCase() === letter;
+      log({ type: "key", dot: id, key: e.key.toUpperCase(), correct });
+      if (correct) { clearTimeout(timer); document.removeEventListener("keydown", onKey); resolve(true); }
+      else { el.classList.add("wrong"); setTimeout(() => el.classList.remove("wrong"), 200); }
+    }
+    document.addEventListener("keydown", onKey);
+  });
+  log({ type: "dot_off", dot: id, valid });
+  el.classList.add("hidden");
+  await sleep(GAP_MS);
+  return valid;
+}
+
+async function runDots(points, phase, block, label) {
+  let queue = shuffle(points.map((p, i) => ({ id: `${phase}${block ? block : ""}_${i}`, p, retry: false })));
+  let n = 0;
+  while (queue.length) {
+    const d = queue.shift();
+    $("progress").textContent = `${label} · ${++n}`;
+    const ok = await runDot(d.retry ? d.id + "r" : d.id, phase, block, d.p[0], d.p[1]);
+    if (!ok && !d.retry) queue.push({ ...d, retry: true });      // repeat a missed dot once, at the end
+  }
+  $("progress").textContent = "";
+}
+
+async function info(title, html) {
+  $("info-title").textContent = title; $("info-body").innerHTML = html; showScreen("s-info");
+  await new Promise(r => { const f = e => { if (e.code === "Space") { document.removeEventListener("keydown", f); r(); } }; document.addEventListener("keydown", f); });
+  showScreen(null); await sleep(500);
+}
+
+async function filler(seconds, block) {
+  log({ type: "phase", name: "filler", block });
+  $("filler").textContent = FILLER_TEXT; showScreen("s-filler");
+  for (let s = seconds; s > 0; s--) { $("filler-timer").textContent = `Dots return in ${s} s`; await sleep(1000); }
+  showScreen(null); await sleep(400);
+}
+
+// ---------------------------------------------------------------- whole session
+$("go").onclick = async () => {
+  try { await document.documentElement.requestFullscreen(); } catch (e) {}
+  await sleep(700);
+  if (Math.abs(innerWidth - screen.width) > 2 || Math.abs(innerHeight - screen.height) > 2) {
+    $("warn").textContent = "The page is not full screen (press F11 or allow full screen), then click Start again.";
+    return;
+  }
+  const blocks = +$("blocks").value, fillerS = +$("filler_s").value;
+  send({ type: "start", participant: $("pid").value,
+         screen: { w_px: screen.width, h_px: screen.height, w_cm: +$("wcm").value, h_cm: +$("hcm").value, dpr: devicePixelRatio },
+         distance_cm: +$("dist").value, cam_above_cm: +$("camabove").value,
+         conditions: { lighting: $("cond").value, glasses: $("glasses").value },
+         protocol: { n_calib: CALIB.length, n_val: VAL.length, n_probe: PROBE.length, drift_blocks: blocks, filler_s: fillerS,
+                     letter_after_ms: LETTER_AFTER_MS, timeout_ms: TIMEOUT_MS }, user_agent: navigator.userAgent });
+  await waitFor("started");
+  document.body.style.cursor = "none";
+  const how = `<p>A white dot appears. <b>Look at its centre.</b> After a moment a small letter appears inside it:
+               press that letter on the keyboard. Keep your eyes on each dot until you have pressed its letter.</p>
+               <p class="muted">Sit normally and try to keep your head fairly still.</p>`;
+  await info("Part 1 of 3: calibration", how);
+  log({ type: "phase", name: "calib" }); await runDots(CALIB, "calib", 0, "Calibration");
+  await info("Part 2 of 3: test", "<p>Same task, with different dots.</p>");
+  log({ type: "phase", name: "val" }); await runDots(VAL, "val", 0, "Test");
+  if (blocks > 0) await info("Part 3 of 3: longer session", `<p>You will read a short text, then look at 5 dots. This repeats ${blocks} times.</p>`);
+  for (let b = 1; b <= blocks; b++) { await filler(fillerS, b); log({ type: "phase", name: "probe", block: b }); await runDots(PROBE, "probe", b, `Block ${b}`); }
+  send({ type: "stop" });
+  const r = await waitFor("stopped");
+  document.body.style.cursor = "default";
+  if (document.fullscreenElement) document.exitFullscreen();
+  $("info-title").textContent = "Done, thank you!";
+  $("info-body").innerHTML = `<p>Saved ${r.frames} frames to:</p><p><code>${r.folder}</code></p><p class="muted">Next participant: reload this page.</p>`;
+  showScreen("s-info");
+};
+</script>
+</body>
+</html>
