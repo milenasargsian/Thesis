@@ -1,0 +1,235 @@
+{"type": "phase", "name": "calib", "t": 1796845366.2916062}
+{"type": "dot_on", "dot": "calib_1", "phase": "calib", "block": 0, "u": 0.5, "v": 0.1, "x_px": 768, "y_px": 86.4, "vw": 1536, "vh": 864, "t": 1796845366.2916062}
+{"type": "letter_on", "dot": "calib_1", "letter": "F", "t": 1796845367.206514}
+{"type": "key", "dot": "calib_1", "key": "F", "correct": true, "t": 1796845368.8760421}
+{"type": "dot_off", "dot": "calib_1", "valid": true, "t": 1796845368.8760421}
+{"type": "dot_on", "dot": "calib_7", "phase": "calib", "block": 0, "u": 0.5, "v": 0.9, "x_px": 768, "y_px": 777.6, "vw": 1536, "vh": 864, "t": 1796845369.1410744}
+{"type": "letter_on", "dot": "calib_7", "letter": "K", "t": 1796845370.055264}
+{"type": "key", "dot": "calib_7", "key": "K", "correct": true, "t": 1796845371.215059}
+{"type": "dot_off", "dot": "calib_7", "valid": true, "t": 1796845371.2165384}
+{"type": "dot_on", "dot": "calib_2", "phase": "calib", "block": 0, "u": 0.9, "v": 0.1, "x_px": 1382.4, "y_px": 86.4, "vw": 1536, "vh": 864, "t": 1796845371.4692924}
+{"type": "letter_on", "dot": "calib_2", "letter": "L", "t": 1796845372.3718455}
+{"type": "key", "dot": "calib_2", "key": "L", "correct": true, "t": 1796845373.63767}
+{"type": "dot_off", "dot": "calib_2", "valid": true, "t": 1796845373.6388931}
+{"type": "dot_on", "dot": "calib_4", "phase": "calib", "block": 0, "u": 0.5, "v": 0.5, "x_px": 768, "y_px": 432, "vw": 1536, "vh": 864, "t": 1796845373.8999536}
+{"type": "letter_on", "dot": "calib_4", "letter": "K", "t": 1796845374.8039684}
+{"type": "key", "dot": "calib_4", "key": "K", "correct": true, "t": 1796845375.73702}
+{"type": "dot_off", "dot": "calib_4", "valid": true, "t": 1796845375.738019}
+{"type": "dot_on", "dot": "calib_0", "phase": "calib", "block": 0, "u": 0.1, "v": 0.1, "x_px": 153.60000000000002, "y_px": 86.4, "vw": 1536, "vh": 864, "t": 1796845376.0017455}
+{"type": "letter_on", "dot": "calib_0", "letter": "E", "t": 1796845376.90198}
+{"type": "key", "dot": "calib_0", "key": "E", "correct": true, "t": 1796845377.7814302}
+{"type": "dot_off", "dot": "calib_0", "valid": true, "t": 1796845377.7814302}
+{"type": "dot_on", "dot": "calib_6", "phase": "calib", "block": 0, "u": 0.1, "v": 0.9, "x_px": 153.60000000000002, "y_px": 777.6, "vw": 1536, "vh": 864, "t": 1796845378.0334237}
+{"type": "letter_on", "dot": "calib_6", "letter": "N", "t": 1796845378.94974}
+{"type": "key", "dot": "calib_6", "key": "N", "correct": true, "t": 1796845379.7415562}
+{"type": "dot_off", "dot": "calib_6", "valid": true, "t": 1796845379.7420392}
+{"type": "dot_on", "dot": "calib_5", "phase": "calib", "block": 0, "u": 0.9, "v": 0.5, "x_px": 1382.4, "y_px": 432, "vw": 1536, "vh": 864, "t": 1796845380.001213}
+{"type": "letter_on", "dot": "calib_5", "letter": "X", "t": 1796845380.9139779}
+{"type": "key", "dot": "calib_5", "key": "X", "correct": true, "t": 1796845381.729097}
+{"type": "dot_off", "dot": "calib_5", "valid": true, "t": 1796845381.729097}
+{"type": "dot_on", "dot": "calib_8", "phase": "calib", "block": 0, "u": 0.9, "v": 0.9, "x_px": 1382.4, "y_px": 777.6, "vw": 1536, "vh": 864, "t": 1796845381.9810045}
+{"type": "letter_on", "dot": "calib_8", "letter": "K", "t": 1796845382.8972695}
+{"type": "key", "dot": "calib_8", "key": "K", "correct": true, "t": 1796845383.782646}
+{"type": "dot_off", "dot": "calib_8", "valid": true, "t": 1796845383.782646}
+{"type": "dot_on", "dot": "calib_3", "phase": "calib", "block": 0, "u": 0.1, "v": 0.5, "x_px": 153.60000000000002, "y_px": 432, "vw": 1536, "vh": 864, "t": 1796845384.0468156}
+{"type": "letter_on", "dot": "calib_3", "letter": "Z", "t": 1796845384.9653122}
+{"type": "key", "dot": "calib_3", "key": "Z", "correct": true, "t": 1796845385.7825153}
+{"type": "dot_off", "dot": "calib_3", "valid": true, "t": 1796845385.7825153}
+{"type": "phase", "name": "val", "t": 1796845387.6111882}
+{"type": "dot_on", "dot": "val_8", "phase": "val", "block": 0, "u": 0.2, "v": 0.6, "x_px": 307.20000000000005, "y_px": 518.4, "vw": 1536, "vh": 864, "t": 1796845387.6125307}
+{"type": "letter_on", "dot": "val_8", "letter": "H", "t": 1796845388.5277216}
+{"type": "key", "dot": "val_8", "key": "H", "correct": true, "t": 1796845389.614795}
+{"type": "dot_off", "dot": "val_8", "valid": true, "t": 1796845389.6162996}
+{"type": "dot_on", "dot": "val_10", "phase": "val", "block": 0, "u": 0.6, "v": 0.6, "x_px": 921.5999999999999, "y_px": 518.4, "vw": 1536, "vh": 864, "t": 1796845389.8739648}
+{"type": "letter_on", "dot": "val_10", "letter": "K", "t": 1796845390.7912393}
+{"type": "key", "dot": "val_10", "key": "K", "correct": true, "t": 1796845391.7065513}
+{"type": "dot_off", "dot": "val_10", "valid": true, "t": 1796845391.7065513}
+{"type": "dot_on", "dot": "val_7", "phase": "val", "block": 0, "u": 0.8, "v": 0.4, "x_px": 1228.8000000000002, "y_px": 345.6, "vw": 1536, "vh": 864, "t": 1796845391.958303}
+{"type": "letter_on", "dot": "val_7", "letter": "Z", "t": 1796845392.875196}
+{"type": "key", "dot": "val_7", "key": "Z", "correct": true, "t": 1796845394.6402135}
+{"type": "dot_off", "dot": "val_7", "valid": true, "t": 1796845394.6402135}
+{"type": "dot_on", "dot": "val_0", "phase": "val", "block": 0, "u": 0.2, "v": 0.2, "x_px": 307.20000000000005, "y_px": 172.8, "vw": 1536, "vh": 864, "t": 1796845394.9056387}
+{"type": "letter_on", "dot": "val_0", "letter": "K", "t": 1796845395.8081}
+{"type": "key", "dot": "val_0", "key": "K", "correct": true, "t": 1796845397.4185095}
+{"type": "dot_off", "dot": "val_0", "valid": true, "t": 1796845397.4185095}
+{"type": "dot_on", "dot": "val_2", "phase": "val", "block": 0, "u": 0.6, "v": 0.2, "x_px": 921.5999999999999, "y_px": 172.8, "vw": 1536, "vh": 864, "t": 1796845397.670416}
+{"type": "letter_on", "dot": "val_2", "letter": "T", "t": 1796845398.589361}
+{"type": "key", "dot": "val_2", "key": "T", "correct": true, "t": 1796845399.8716826}
+{"type": "dot_off", "dot": "val_2", "valid": true, "t": 1796845399.8731127}
+{"type": "dot_on", "dot": "val_3", "phase": "val", "block": 0, "u": 0.8, "v": 0.2, "x_px": 1228.8000000000002, "y_px": 172.8, "vw": 1536, "vh": 864, "t": 1796845400.1378987}
+{"type": "letter_on", "dot": "val_3", "letter": "N", "t": 1796845401.0541196}
+{"type": "key", "dot": "val_3", "key": "N", "correct": true, "t": 1796845401.8504689}
+{"type": "dot_off", "dot": "val_3", "valid": true, "t": 1796845401.8504689}
+{"type": "dot_on", "dot": "val_12", "phase": "val", "block": 0, "u": 0.2, "v": 0.8, "x_px": 307.20000000000005, "y_px": 691.2, "vw": 1536, "vh": 864, "t": 1796845402.1158047}
+{"type": "letter_on", "dot": "val_12", "letter": "F", "t": 1796845403.0182154}
+{"type": "key", "dot": "val_12", "key": "F", "correct": true, "t": 1796845403.740591}
+{"type": "dot_off", "dot": "val_12", "valid": true, "t": 1796845403.7420979}
+{"type": "dot_on", "dot": "val_13", "phase": "val", "block": 0, "u": 0.4, "v": 0.8, "x_px": 614.4000000000001, "y_px": 691.2, "vw": 1536, "vh": 864, "t": 1796845404.0016289}
+{"type": "letter_on", "dot": "val_13", "letter": "L", "t": 1796845404.9171734}
+{"type": "key", "dot": "val_13", "key": "L", "correct": true, "t": 1796845405.8655217}
+{"type": "dot_off", "dot": "val_13", "valid": true, "t": 1796845405.8655217}
+{"type": "dot_on", "dot": "val_6", "phase": "val", "block": 0, "u": 0.6, "v": 0.4, "x_px": 921.5999999999999, "y_px": 345.6, "vw": 1536, "vh": 864, "t": 1796845406.1158006}
+{"type": "letter_on", "dot": "val_6", "letter": "E", "t": 1796845407.0321987}
+{"type": "key", "dot": "val_6", "key": "E", "correct": true, "t": 1796845407.8869805}
+{"type": "dot_off", "dot": "val_6", "valid": true, "t": 1796845407.887487}
+{"type": "dot_on", "dot": "val_15", "phase": "val", "block": 0, "u": 0.8, "v": 0.8, "x_px": 1228.8000000000002, "y_px": 691.2, "vw": 1536, "vh": 864, "t": 1796845408.1457694}
+{"type": "letter_on", "dot": "val_15", "letter": "X", "t": 1796845409.0625784}
+{"type": "key", "dot": "val_15", "key": "X", "correct": true, "t": 1796845410.2460206}
+{"type": "dot_off", "dot": "val_15", "valid": true, "t": 1796845410.2460206}
+{"type": "dot_on", "dot": "val_14", "phase": "val", "block": 0, "u": 0.6, "v": 0.8, "x_px": 921.5999999999999, "y_px": 691.2, "vw": 1536, "vh": 864, "t": 1796845410.5100636}
+{"type": "letter_on", "dot": "val_14", "letter": "N", "t": 1796845411.4108608}
+{"type": "key", "dot": "val_14", "key": "N", "correct": true, "t": 1796845412.2146}
+{"type": "dot_off", "dot": "val_14", "valid": true, "t": 1796845412.2146}
+{"type": "dot_on", "dot": "val_4", "phase": "val", "block": 0, "u": 0.2, "v": 0.4, "x_px": 307.20000000000005, "y_px": 345.6, "vw": 1536, "vh": 864, "t": 1796845412.4776945}
+{"type": "letter_on", "dot": "val_4", "letter": "T", "t": 1796845413.3829892}
+{"type": "key", "dot": "val_4", "key": "T", "correct": true, "t": 1796845414.1680179}
+{"type": "dot_off", "dot": "val_4", "valid": true, "t": 1796845414.1680179}
+{"type": "dot_on", "dot": "val_5", "phase": "val", "block": 0, "u": 0.4, "v": 0.4, "x_px": 614.4000000000001, "y_px": 345.6, "vw": 1536, "vh": 864, "t": 1796845414.4286747}
+{"type": "letter_on", "dot": "val_5", "letter": "K", "t": 1796845415.3439622}
+{"type": "key", "dot": "val_5", "key": "K", "correct": true, "t": 1796845416.3825438}
+{"type": "dot_off", "dot": "val_5", "valid": true, "t": 1796845416.3825438}
+{"type": "dot_on", "dot": "val_11", "phase": "val", "block": 0, "u": 0.8, "v": 0.6, "x_px": 1228.8000000000002, "y_px": 518.4, "vw": 1536, "vh": 864, "t": 1796845416.643525}
+{"type": "letter_on", "dot": "val_11", "letter": "E", "t": 1796845417.5597975}
+{"type": "key", "dot": "val_11", "key": "E", "correct": true, "t": 1796845418.4560945}
+{"type": "dot_off", "dot": "val_11", "valid": true, "t": 1796845418.4566016}
+{"type": "dot_on", "dot": "val_9", "phase": "val", "block": 0, "u": 0.4, "v": 0.6, "x_px": 614.4000000000001, "y_px": 518.4, "vw": 1536, "vh": 864, "t": 1796845418.7071755}
+{"type": "letter_on", "dot": "val_9", "letter": "H", "t": 1796845419.6077912}
+{"type": "key", "dot": "val_9", "key": "H", "correct": true, "t": 1796845420.45008}
+{"type": "dot_off", "dot": "val_9", "valid": true, "t": 1796845420.4510918}
+{"type": "dot_on", "dot": "val_1", "phase": "val", "block": 0, "u": 0.4, "v": 0.2, "x_px": 614.4000000000001, "y_px": 172.8, "vw": 1536, "vh": 864, "t": 1796845420.7068763}
+{"type": "letter_on", "dot": "val_1", "letter": "F", "t": 1796845421.6066358}
+{"type": "key", "dot": "val_1", "key": "F", "correct": true, "t": 1796845422.28745}
+{"type": "dot_off", "dot": "val_1", "valid": true, "t": 1796845422.28745}
+{"type": "phase", "name": "filler", "block": 1, "t": 1796845424.0218368}
+{"type": "phase", "name": "probe", "block": 1, "t": 1796845434.5344422}
+{"type": "dot_on", "dot": "probe1_2", "phase": "probe", "block": 1, "u": 0.7, "v": 0.3, "x_px": 1075.1999999999998, "y_px": 259.2, "vw": 1536, "vh": 864, "t": 1796845434.5344422}
+{"type": "letter_on", "dot": "probe1_2", "letter": "E", "t": 1796845435.4457529}
+{"type": "key", "dot": "probe1_2", "key": "E", "correct": true, "t": 1796845436.2378228}
+{"type": "dot_off", "dot": "probe1_2", "valid": true, "t": 1796845436.2378228}
+{"type": "dot_on", "dot": "probe1_3", "phase": "probe", "block": 1, "u": 0.3, "v": 0.7, "x_px": 460.79999999999995, "y_px": 604.8, "vw": 1536, "vh": 864, "t": 1796845436.4937966}
+{"type": "letter_on", "dot": "probe1_3", "letter": "K", "t": 1796845437.409902}
+{"type": "key", "dot": "probe1_3", "key": "K", "correct": true, "t": 1796845438.2713058}
+{"type": "dot_off", "dot": "probe1_3", "valid": true, "t": 1796845438.2713058}
+{"type": "dot_on", "dot": "probe1_0", "phase": "probe", "block": 1, "u": 0.5, "v": 0.5, "x_px": 768, "y_px": 432, "vw": 1536, "vh": 864, "t": 1796845438.5304413}
+{"type": "letter_on", "dot": "probe1_0", "letter": "L", "t": 1796845439.4438608}
+{"type": "key", "dot": "probe1_0", "key": "L", "correct": true, "t": 1796845440.3692029}
+{"type": "dot_off", "dot": "probe1_0", "valid": true, "t": 1796845440.370212}
+{"type": "dot_on", "dot": "probe1_1", "phase": "probe", "block": 1, "u": 0.3, "v": 0.3, "x_px": 460.79999999999995, "y_px": 259.2, "vw": 1536, "vh": 864, "t": 1796845440.6283348}
+{"type": "letter_on", "dot": "probe1_1", "letter": "Z", "t": 1796845441.5417151}
+{"type": "key", "dot": "probe1_1", "key": "Z", "correct": true, "t": 1796845442.4420283}
+{"type": "dot_off", "dot": "probe1_1", "valid": true, "t": 1796845442.4420283}
+{"type": "dot_on", "dot": "probe1_4", "phase": "probe", "block": 1, "u": 0.7, "v": 0.7, "x_px": 1075.1999999999998, "y_px": 604.8, "vw": 1536, "vh": 864, "t": 1796845442.705427}
+{"type": "letter_on", "dot": "probe1_4", "letter": "L", "t": 1796845443.6080463}
+{"type": "key", "dot": "probe1_4", "key": "L", "correct": true, "t": 1796845444.515525}
+{"type": "dot_off", "dot": "probe1_4", "valid": true, "t": 1796845444.515525}
+{"type": "phase", "name": "filler", "block": 2, "t": 1796845444.7745142}
+{"type": "phase", "name": "probe", "block": 2, "t": 1796845455.267662}
+{"type": "dot_on", "dot": "probe2_3", "phase": "probe", "block": 2, "u": 0.3, "v": 0.7, "x_px": 460.79999999999995, "y_px": 604.8, "vw": 1536, "vh": 864, "t": 1796845455.267662}
+{"type": "letter_on", "dot": "probe2_3", "letter": "X", "t": 1796845456.185678}
+{"type": "key", "dot": "probe2_3", "key": "X", "correct": true, "t": 1796845457.0852573}
+{"type": "dot_off", "dot": "probe2_3", "valid": true, "t": 1796845457.0852573}
+{"type": "dot_on", "dot": "probe2_1", "phase": "probe", "block": 2, "u": 0.3, "v": 0.3, "x_px": 460.79999999999995, "y_px": 259.2, "vw": 1536, "vh": 864, "t": 1796845457.3511424}
+{"type": "letter_on", "dot": "probe2_1", "letter": "X", "t": 1796845458.2656438}
+{"type": "key", "dot": "probe2_1", "key": "X", "correct": true, "t": 1796845458.7196922}
+{"type": "dot_off", "dot": "probe2_1", "valid": true, "t": 1796845458.7206883}
+{"type": "dot_on", "dot": "probe2_0", "phase": "probe", "block": 2, "u": 0.5, "v": 0.5, "x_px": 768, "y_px": 432, "vw": 1536, "vh": 864, "t": 1796845458.9829185}
+{"type": "letter_on", "dot": "probe2_0", "letter": "E", "t": 1796845459.8972986}
+{"type": "key", "dot": "probe2_0", "key": "E", "correct": true, "t": 1796845460.832947}
+{"type": "dot_off", "dot": "probe2_0", "valid": true, "t": 1796845460.832947}
+{"type": "dot_on", "dot": "probe2_2", "phase": "probe", "block": 2, "u": 0.7, "v": 0.3, "x_px": 1075.1999999999998, "y_px": 259.2, "vw": 1536, "vh": 864, "t": 1796845461.0974617}
+{"type": "letter_on", "dot": "probe2_2", "letter": "X", "t": 1796845462.0161667}
+{"type": "key", "dot": "probe2_2", "key": "X", "correct": true, "t": 1796845463.0996873}
+{"type": "dot_off", "dot": "probe2_2", "valid": true, "t": 1796845463.0996873}
+{"type": "dot_on", "dot": "probe2_4", "phase": "probe", "block": 2, "u": 0.7, "v": 0.7, "x_px": 1075.1999999999998, "y_px": 604.8, "vw": 1536, "vh": 864, "t": 1796845463.3621645}
+{"type": "letter_on", "dot": "probe2_4", "letter": "H", "t": 1796845464.2613835}
+{"type": "key", "dot": "probe2_4", "key": "H", "correct": true, "t": 1796845465.5740461}
+{"type": "dot_off", "dot": "probe2_4", "valid": true, "t": 1796845465.5740461}
+{"type": "phase", "name": "filler", "block": 3, "t": 1796845465.8276343}
+{"type": "phase", "name": "probe", "block": 3, "t": 1796845476.322631}
+{"type": "dot_on", "dot": "probe3_4", "phase": "probe", "block": 3, "u": 0.7, "v": 0.7, "x_px": 1075.1999999999998, "y_px": 604.8, "vw": 1536, "vh": 864, "t": 1796845476.3236382}
+{"type": "letter_on", "dot": "probe3_4", "letter": "X", "t": 1796845477.2368634}
+{"type": "key", "dot": "probe3_4", "key": "X", "correct": true, "t": 1796845477.952821}
+{"type": "dot_off", "dot": "probe3_4", "valid": true, "t": 1796845477.952821}
+{"type": "dot_on", "dot": "probe3_1", "phase": "probe", "block": 3, "u": 0.3, "v": 0.3, "x_px": 460.79999999999995, "y_px": 259.2, "vw": 1536, "vh": 864, "t": 1796845478.2050416}
+{"type": "letter_on", "dot": "probe3_1", "letter": "K", "t": 1796845479.1199665}
+{"type": "key", "dot": "probe3_1", "key": "K", "correct": true, "t": 1796845479.9268878}
+{"type": "dot_off", "dot": "probe3_1", "valid": true, "t": 1796845479.9279127}
+{"type": "dot_on", "dot": "probe3_2", "phase": "probe", "block": 3, "u": 0.7, "v": 0.3, "x_px": 1075.1999999999998, "y_px": 259.2, "vw": 1536, "vh": 864, "t": 1796845480.1840653}
+{"type": "letter_on", "dot": "probe3_2", "letter": "Z", "t": 1796845481.0861225}
+{"type": "key", "dot": "probe3_2", "key": "Z", "correct": true, "t": 1796845481.7726824}
+{"type": "dot_off", "dot": "probe3_2", "valid": true, "t": 1796845481.7726824}
+{"type": "dot_on", "dot": "probe3_3", "phase": "probe", "block": 3, "u": 0.3, "v": 0.7, "x_px": 460.79999999999995, "y_px": 604.8, "vw": 1536, "vh": 864, "t": 1796845482.0310712}
+{"type": "letter_on", "dot": "probe3_3", "letter": "X", "t": 1796845482.9336805}
+{"type": "key", "dot": "probe3_3", "key": "X", "correct": true, "t": 1796845483.6829855}
+{"type": "dot_off", "dot": "probe3_3", "valid": true, "t": 1796845483.6829855}
+{"type": "dot_on", "dot": "probe3_0", "phase": "probe", "block": 3, "u": 0.5, "v": 0.5, "x_px": 768, "y_px": 432, "vw": 1536, "vh": 864, "t": 1796845483.9476407}
+{"type": "letter_on", "dot": "probe3_0", "letter": "X", "t": 1796845484.8502629}
+{"type": "key", "dot": "probe3_0", "key": "X", "correct": true, "t": 1796845485.5036898}
+{"type": "dot_off", "dot": "probe3_0", "valid": true, "t": 1796845485.5036898}
+{"type": "phase", "name": "filler", "block": 4, "t": 1796845485.7652004}
+{"type": "phase", "name": "probe", "block": 4, "t": 1796845496.3099246}
+{"type": "dot_on", "dot": "probe4_1", "phase": "probe", "block": 4, "u": 0.3, "v": 0.3, "x_px": 460.79999999999995, "y_px": 259.2, "vw": 1536, "vh": 864, "t": 1796845496.3099246}
+{"type": "letter_on", "dot": "probe4_1", "letter": "F", "t": 1796845497.2230518}
+{"type": "key", "dot": "probe4_1", "key": "F", "correct": true, "t": 1796845498.0517354}
+{"type": "dot_off", "dot": "probe4_1", "valid": true, "t": 1796845498.052758}
+{"type": "dot_on", "dot": "probe4_4", "phase": "probe", "block": 4, "u": 0.7, "v": 0.7, "x_px": 1075.1999999999998, "y_px": 604.8, "vw": 1536, "vh": 864, "t": 1796845498.3100324}
+{"type": "letter_on", "dot": "probe4_4", "letter": "X", "t": 1796845499.2254915}
+{"type": "key", "dot": "probe4_4", "key": "X", "correct": true, "t": 1796845499.9243183}
+{"type": "dot_off", "dot": "probe4_4", "valid": true, "t": 1796845499.9250762}
+{"type": "dot_on", "dot": "probe4_2", "phase": "probe", "block": 4, "u": 0.7, "v": 0.3, "x_px": 1075.1999999999998, "y_px": 259.2, "vw": 1536, "vh": 864, "t": 1796845500.1910336}
+{"type": "letter_on", "dot": "probe4_2", "letter": "F", "t": 1796845501.105375}
+{"type": "key", "dot": "probe4_2", "key": "D", "correct": false, "t": 1796845501.7871182}
+{"type": "key", "dot": "probe4_2", "key": "F", "correct": true, "t": 1796845502.4418013}
+{"type": "dot_off", "dot": "probe4_2", "valid": true, "t": 1796845502.4418013}
+{"type": "dot_on", "dot": "probe4_0", "phase": "probe", "block": 4, "u": 0.5, "v": 0.5, "x_px": 768, "y_px": 432, "vw": 1536, "vh": 864, "t": 1796845502.7038207}
+{"type": "letter_on", "dot": "probe4_0", "letter": "L", "t": 1796845503.6057966}
+{"type": "key", "dot": "probe4_0", "key": "L", "correct": true, "t": 1796845504.6860483}
+{"type": "dot_off", "dot": "probe4_0", "valid": true, "t": 1796845504.6860483}
+{"type": "dot_on", "dot": "probe4_3", "phase": "probe", "block": 4, "u": 0.3, "v": 0.7, "x_px": 460.79999999999995, "y_px": 604.8, "vw": 1536, "vh": 864, "t": 1796845504.9370117}
+{"type": "letter_on", "dot": "probe4_3", "letter": "E", "t": 1796845505.8535664}
+{"type": "key", "dot": "probe4_3", "key": "E", "correct": true, "t": 1796845506.6091278}
+{"type": "dot_off", "dot": "probe4_3", "valid": true, "t": 1796845506.6091278}
+{"type": "phase", "name": "filler", "block": 5, "t": 1796845506.8690584}
+{"type": "phase", "name": "probe", "block": 5, "t": 1796845517.3645332}
+{"type": "dot_on", "dot": "probe5_0", "phase": "probe", "block": 5, "u": 0.5, "v": 0.5, "x_px": 768, "y_px": 432, "vw": 1536, "vh": 864, "t": 1796845517.3645332}
+{"type": "letter_on", "dot": "probe5_0", "letter": "N", "t": 1796845518.2765763}
+{"type": "key", "dot": "probe5_0", "key": "N", "correct": true, "t": 1796845519.1625433}
+{"type": "dot_off", "dot": "probe5_0", "valid": true, "t": 1796845519.1625433}
+{"type": "dot_on", "dot": "probe5_1", "phase": "probe", "block": 5, "u": 0.3, "v": 0.3, "x_px": 460.79999999999995, "y_px": 259.2, "vw": 1536, "vh": 864, "t": 1796845519.4279795}
+{"type": "letter_on", "dot": "probe5_1", "letter": "K", "t": 1796845520.3444364}
+{"type": "key", "dot": "probe5_1", "key": "K", "correct": true, "t": 1796845521.4900103}
+{"type": "dot_off", "dot": "probe5_1", "valid": true, "t": 1796845521.491018}
+{"type": "dot_on", "dot": "probe5_4", "phase": "probe", "block": 5, "u": 0.7, "v": 0.7, "x_px": 1075.1999999999998, "y_px": 604.8, "vw": 1536, "vh": 864, "t": 1796845521.7419996}
+{"type": "letter_on", "dot": "probe5_4", "letter": "T", "t": 1796845522.6440463}
+{"type": "key", "dot": "probe5_4", "key": "T", "correct": true, "t": 1796845523.7037678}
+{"type": "dot_off", "dot": "probe5_4", "valid": true, "t": 1796845523.7037678}
+{"type": "dot_on", "dot": "probe5_2", "phase": "probe", "block": 5, "u": 0.7, "v": 0.3, "x_px": 1075.1999999999998, "y_px": 259.2, "vw": 1536, "vh": 864, "t": 1796845523.959078}
+{"type": "letter_on", "dot": "probe5_2", "letter": "Z", "t": 1796845524.875022}
+{"type": "key", "dot": "probe5_2", "key": "Z", "correct": true, "t": 1796845525.746899}
+{"type": "dot_off", "dot": "probe5_2", "valid": true, "t": 1796845525.746899}
+{"type": "dot_on", "dot": "probe5_3", "phase": "probe", "block": 5, "u": 0.3, "v": 0.7, "x_px": 460.79999999999995, "y_px": 604.8, "vw": 1536, "vh": 864, "t": 1796845526.0071957}
+{"type": "letter_on", "dot": "probe5_3", "letter": "H", "t": 1796845526.9197488}
+{"type": "key", "dot": "probe5_3", "key": "H", "correct": true, "t": 1796845527.8415163}
+{"type": "dot_off", "dot": "probe5_3", "valid": true, "t": 1796845527.8415163}
+{"type": "phase", "name": "filler", "block": 6, "t": 1796845528.106327}
+{"type": "phase", "name": "probe", "block": 6, "t": 1796845538.6487837}
+{"type": "dot_on", "dot": "probe6_1", "phase": "probe", "block": 6, "u": 0.3, "v": 0.3, "x_px": 460.79999999999995, "y_px": 259.2, "vw": 1536, "vh": 864, "t": 1796845538.6497993}
+{"type": "letter_on", "dot": "probe6_1", "letter": "Z", "t": 1796845539.5628846}
+{"type": "key", "dot": "probe6_1", "key": "Z", "correct": true, "t": 1796845540.706843}
+{"type": "dot_off", "dot": "probe6_1", "valid": true, "t": 1796845540.706843}
+{"type": "dot_on", "dot": "probe6_3", "phase": "probe", "block": 6, "u": 0.3, "v": 0.7, "x_px": 460.79999999999995, "y_px": 604.8, "vw": 1536, "vh": 864, "t": 1796845540.9637756}
+{"type": "letter_on", "dot": "probe6_3", "letter": "Z", "t": 1796845541.8803637}
+{"type": "key", "dot": "probe6_3", "key": "Z", "correct": true, "t": 1796845542.3777726}
+{"type": "dot_off", "dot": "probe6_3", "valid": true, "t": 1796845542.3787951}
+{"type": "dot_on", "dot": "probe6_2", "phase": "probe", "block": 6, "u": 0.7, "v": 0.3, "x_px": 1075.1999999999998, "y_px": 259.2, "vw": 1536, "vh": 864, "t": 1796845542.6294858}
+{"type": "letter_on", "dot": "probe6_2", "letter": "E", "t": 1796845543.544377}
+{"type": "key", "dot": "probe6_2", "key": "E", "correct": true, "t": 1796845544.386185}
+{"type": "dot_off", "dot": "probe6_2", "valid": true, "t": 1796845544.386185}
+{"type": "dot_on", "dot": "probe6_0", "phase": "probe", "block": 6, "u": 0.5, "v": 0.5, "x_px": 768, "y_px": 432, "vw": 1536, "vh": 864, "t": 1796845544.6444447}
+{"type": "letter_on", "dot": "probe6_0", "letter": "F", "t": 1796845545.5460942}
+{"type": "key", "dot": "probe6_0", "key": "F", "correct": true, "t": 1796845546.3457277}
+{"type": "dot_off", "dot": "probe6_0", "valid": true, "t": 1796845546.346465}
+{"type": "dot_on", "dot": "probe6_4", "phase": "probe", "block": 6, "u": 0.7, "v": 0.7, "x_px": 1075.1999999999998, "y_px": 604.8, "vw": 1536, "vh": 864, "t": 1796845546.6074872}
+{"type": "letter_on", "dot": "probe6_4", "letter": "T", "t": 1796845547.5093856}
+{"type": "key", "dot": "probe6_4", "key": "T", "correct": true, "t": 1796845548.3106768}
+{"type": "dot_off", "dot": "probe6_4", "valid": true, "t": 1796845548.31167}

@@ -38,7 +38,7 @@ CapStARE are not included: neither has published trained weights.
 ```
 gaze-thesis/
   README.md                this file
-  requirements.txt         tested package versions (Python 3.10)
+  requirements.txt         tested package versions (Python 3.10 or 3.11)
   apps/collector/          the recording app
     server.py              records the webcam, saves the session
     static/index.html      the page the participant sees (dots + letter task)
@@ -66,8 +66,8 @@ gaze-thesis/
 
 ## 3. Setup (once)
 
-You need **Python 3.10** (not 3.11 or newer: WebEyeTrack's code fails there), **git**, and
-**Chrome or Edge**.
+You need **Python 3.10 or 3.11**, **git**, and **Chrome or Edge**. (On 3.11, step 2 has one
+extra command.)
 
 - Windows: install Python 3.10.11 from python.org (tick "Add to PATH"). Check: `py -3.10 --version`
 - macOS: `brew install python@3.10` · Linux: `sudo apt install python3.10 python3.10-venv`
@@ -102,6 +102,13 @@ git clone https://github.com/RedForestAI/WebEyeTrack third_party/WebEyeTrack
 pip install --no-deps -e third_party/WebEyeTrack/python
 ```
 
+**Python 3.11 only**, once, after the lines above:
+```bash
+python tools/fix_webeyetrack.py
+```
+It rewrites three lines in WebEyeTrack that Python 3.11 refuses (default values written in an
+older style). Behaviour is unchanged. Not needed on Python 3.10.
+
 Why `--no-deps`: these four packages pin old library versions that conflict with each other
 (UniGaze asks for a 2020 version of `timm`, GazeTracking for numpy 2, …). They all work with the
 versions in `requirements.txt`; `--no-deps` stops pip from "fixing" them. WebEyeTrack must be
@@ -109,16 +116,23 @@ installed with `-e` (editable) so it finds its bundled model files.
 
 ### Step 3 — Download the L2CS-Net weights (manual)
 
-L2CS-Net's weights are on Google Drive. Either:
+The Google Drive folder linked in L2CS-Net's README no longer opens (December 2026). A copy of
+the same file, `L2CSNet_gaze360.pkl` (95.8 MB), is on Hugging Face. From the `gaze-thesis` folder:
 
-```bash
-pip install gdown
+Windows PowerShell (`curl.exe`, not `curl`):
+```powershell
 curl.exe -L -o models\L2CSNet_gaze360.pkl https://huggingface.co/spaces/FocusGuard/final/resolve/main/checkpoints/L2CSNet_gaze360.pkl
+Get-FileHash models\L2CSNet_gaze360.pkl
 ```
-then copy the file **`L2CSNet_gaze360.pkl`** from `models/l2cs_download/` (it may be in a
-subfolder) to **`models/L2CSNet_gaze360.pkl`**.
-
-Or open the link in a browser, download `L2CSNet_gaze360.pkl`, and put it in `models/`.
+macOS / Linux:
+```bash
+curl -L -o models/L2CSNet_gaze360.pkl https://huggingface.co/spaces/FocusGuard/final/resolve/main/checkpoints/L2CSNet_gaze360.pkl
+shasum -a 256 models/L2CSNet_gaze360.pkl
+```
+The checksum must be `8a7f3480d868dd48261e1d59f915b0ef0bb33ea12ea00938fb2168f212080665`
+(Windows prints it in capitals; that is the same). Or open the link in a browser and save the
+file into `models/`. The file is loaded with PyTorch's safe mode, which only reads numbers and
+cannot run code. The weights were trained on Gaze360, whose licence allows research use only.
 
 The other models download their own weights the first time they run (internet needed once):
 UniGaze and ETH-XGaze from Hugging Face, the MediaPipe face model from Google.
@@ -138,6 +152,27 @@ If an iPhone is nearby, camera 0 can be the iPhone (Continuity Camera): try `--c
 `check_models.py` prints one line per model. Every model should say `loaded` and show output on
 most frames (e.g. `19/20`). If one says `NOT LOADED`, the reason is printed next to it (see
 Troubleshooting). Close Zoom/Teams and other tabs that use the camera first.
+
+**If one model shows output on few frames** (e.g. `GazeTracking 7/20`), see why:
+```bash
+python tools/why_missing.py --model gazetracking
+```
+It prints the reason per frame and saves the frames to `results/why_missing/`.
+
+**GazeTracking says "no face" on most frames.** Its face detector (dlib) misses some faces that
+MediaPipe finds. Then let it use MediaPipe's face box on those frames; its pupil method stays its
+own. Set this in the terminal **before steps 4 and 6, and in every new terminal** (it is not saved):
+
+Windows PowerShell:
+```powershell
+$env:GAZETRACKING_FACEBOX="mediapipe"
+```
+macOS / Linux:
+```bash
+export GAZETRACKING_FACEBOX=mediapipe
+```
+The results then call it "GazeTracking (+MediaPipe face box)". Use the same setting for every
+participant, and say in the thesis that you used it.
 
 ---
 
@@ -159,6 +194,9 @@ Open **http://127.0.0.1:8000** in Chrome or Edge.
    - **Test:** 16 different dots, same task. These are never used to fit anything.
    - **Longer session (drift):** 3 times: read a short text for 60 s, then 5 dots.
 3. When the page says **Done**, the session is in `data/<participant>_<date>_<time>/`.
+   **Give every person their own ID** (p01, p02, …). Test runs on yourself are pilots: before
+   recording real participants, move them out of `data/`, e.g. into a `data_pilot/` folder, so they
+   are not counted as extra people (`03_report.py` warns if two sessions share an ID).
    Reload the page for the next participant. Stop the server with `Ctrl+C`.
 
 Default settings take about 5 minutes. With fewer drift blocks or a shorter pause it is faster
@@ -170,8 +208,13 @@ Default settings take about 5 minutes. With fewer drift blocks or a shorter paus
 python pipelines/01_extract.py
 ```
 Only frames inside the dot windows are processed (about 1,200–1,600 per participant).
-With all six models on a laptop CPU that is roughly **0.5 s per frame ≈ 10–15 minutes per
-participant**. You can split it and run the slow models overnight:
+**How long:** add up the `ms/frame` column of `check_models.py` and multiply by ~1,400 frames.
+At 0.5 s per frame that is about 12 minutes per participant; on a slower laptop where UniGaze
+alone takes ~1 s per frame, expect 40–60 minutes. To halve it, use `--stride 2` (every 2nd frame;
+each dot still has ~24 frames). Use the **same `--stride` for every model of a session**. Keep the
+laptop plugged in: on battery, Windows and macOS slow the CPU down.
+
+You can split it and run the slow models overnight:
 
 Fast models:
 ```bash
@@ -202,6 +245,8 @@ export UNIGAZE_VARIANT=unigaze_h14_cross_X
 ```bash
 python pipelines/02_evaluate.py
 ```
+Steps 7 and 8 take about a minute and only read the saved model outputs, so after a code update
+re-run them alone; step 6 does not need repeating.
 Prints one line per participant and model, and writes `results/sessions/<participant>/`
 (`summary.csv`, `dots.csv`, `predictions.csv`).
 
@@ -270,11 +315,24 @@ is picked on the **calibration dots only** (`geometry.fit_convention`), never on
 
 ### 5.3 Calibration (`gazecore/calibration.py`)
 
-- **Angle models:** the gaze ray is intersected with the screen, then a linear ridge model corrects
-  it. The eye position is used only through this geometry, never as a free input: otherwise the
-  regression can learn "which dot" from slow head drift instead of from gaze.
+- **Angle models (L2CS-Net, UniGaze, ETH-XGaze): angle correction.** Each model's two gaze angles
+  get a small personal correction (an offset, plus scale/rotation when the data support it),
+  fitted against the true angles from the eye to each calibration dot. The corrected gaze ray is
+  then intersected with the screen at the eye position of that frame. Head movement after
+  calibration is handled by the geometry, not learned, so the correction keeps working when the
+  person moves.
+- *Why not a regression on the screen point?* An earlier version fed the screen point and the raw
+  angles together into a regression (still available: `02_evaluate.py --angle-calibration regression`).
+  While the head is still during calibration both inputs agree, so the regression can split its
+  weight between them arbitrarily; when the head moves later they disagree and the error jumps.
+  In the pilot session where the participant moved, this made L2CS-Net 3.9° raw but 14.5°
+  "calibrated". On synthetic data with a 6 cm head shift after calibration: regression 5.3–6.7°,
+  angle correction 1.0–1.2°; with a still head: 0.5–1.0° vs 0.3–0.5°. Worth one paragraph in the
+  thesis: it shows why calibration must respect geometry.
 - **WebEyeTrack:** its screen point → degree-2 ridge.
-- **EyeTrax / GazeTracking:** their features → ridge (degree 2 for GazeTracking's 6 numbers).
+- **EyeTrax / GazeTracking:** their features → ridge (degree 2 for GazeTracking's 6 numbers). These
+  have no geometry, so they cannot separate head movement from gaze: expect them to suffer most
+  when a participant moves after calibration.
 - The ridge strength is chosen by **leave-one-dot-out** on the calibration dots. That error
   ("CV error") is also how the top models are chosen for fusion: the test dots are never used to
   choose anything.
@@ -327,6 +385,8 @@ participants the tests fall back to dots as units, which overstates certainty; t
   (the dot is 22 px; roughly 0.5° at 60 cm).
 - UniGaze runs on ptgaze's normalised face patch (same normalisation as UniGaze's own script:
   focal 960, distance 600 mm, 224 × 224); camera intrinsics differ slightly from UniGaze's demo.
+- If used, GazeTracking takes MediaPipe's face box on frames where its own dlib detector finds no
+  face (`GAZETRACKING_FACEBOX=mediapipe`); its eye landmarks, pupil detection and blink rule stay unchanged.
 - WebEyeTrack needed four compatibility fixes for current libraries (listed at the top of
   `gazecore/models/webeyetrack.py`); its own per-user adaptation and smoothing filter are off so
   every model gets the same calibration.
@@ -342,6 +402,10 @@ participants the tests fall back to dots as units, which overstates certainty; t
 | Collector: full protocol in a real browser, wrong keys, missed dots | ✅ |
 | Steps 1–3 on a real recording | ✅ |
 | Setup steps 1–2 exactly as written, in a fresh Python 3.10 environment | ✅ (Linux) |
+| WebEyeTrack on Python 3.11 after `tools/fix_webeyetrack.py` | ✅ (Linux) |
+| GazeTracking face-box fallback, with dlib switched off | ✅ 19/20 frames on a sample video |
+| Whole chain on two real pilot sessions on Windows (Python 3.11, CPU) | ✅ |
+| Angle correction vs regression with head movement after calibration | ✅ synthetic data + unit test |
 | Steps 2–3 on 8 synthetic participants (fusion network, statistics, figures) | ✅ |
 | Windows / macOS, a GPU | ❌ not tested |
 
@@ -354,13 +418,15 @@ participants the tests fall back to dots as units, which overstates certainty; t
 | `Cannot open camera` | Close other apps using the camera; try `--camera 1`; on macOS allow Terminal in Privacy & Security → Camera |
 | `file or directory not found: #` or `unrecognized arguments: #` | A `#` comment was pasted with the command (zsh on macOS does not ignore it). Run the command without it |
 | Page says "not full screen" | Press F11 (or allow full screen), click Start again |
-| `l2cs: NOT loaded - weights missing` | Step 3 |
+| `l2cs: NOT loaded - weights missing` | Step 3 (the old Google Drive link gives 404; use the Hugging Face copy there) |
 | `unigaze` or `ethxgaze` download error | Internet needed on first run; behind a proxy set `HF_ENDPOINT` or download once elsewhere |
 | `No module named 'webeyetrack'` or missing model file | Step 2: install with `-e third_party/WebEyeTrack/python` |
+| WebEyeTrack: `mutable default ... use default_factory` | You are on Python 3.11: `python tools/fix_webeyetrack.py` |
 | WebEyeTrack: `Could not deserialize class 'Functional'` | TensorFlow too old: `pip install tensorflow==2.18.1` |
 | Any error mentioning `numpy` versions | `pip install numpy==1.26.4 "ml-dtypes<0.6"` |
 | dlib fails to install | `pip install dlib-bin` (prebuilt) |
 | `pip check` warns that gaze-tracking wants numpy 2 / dlib and unigaze wants timm 0.3.2 | Expected and harmless: these are the pins skipped with `--no-deps`; `dlib-bin` provides dlib |
 | `frame selection changed` in step 6 | You changed `--stride`; add `--force` |
+| A model gives output on few frames in `check_models.py` (e.g. `7/20`) | `python tools/why_missing.py --model <name>` prints the reason per frame and saves the frames to `results/why_missing/` |
 | One model fails, others fine | The rest of the pipeline continues without it; fix and re-run step 6 for that model only |
 | Extraction too slow | Fast models first; `--stride 2`; or a GPU (`--device cuda`) |

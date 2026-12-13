@@ -1,10 +1,10 @@
 .venv/
 __pycache__/
 *.pyc
-data/
-data_synthetic/
-results/
-results_synthetic/
-models/*.pkl
-models/l2cs_download/
+# data/
+# data_synthetic/
+# results/
+# results_synthetic/
+# models/*.pkl
+# models/l2cs_download/
 third_party/

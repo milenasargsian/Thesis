@@ -96,6 +96,8 @@ def main():
     if ratios:
         print(f"Eye-opening ratio: median {np.median(ratios):.2f}, range {min(ratios):.2f}-{max(ratios):.2f} "
               f"(GazeTracking treats above {BLINK_LIMIT} as closed)")
+    if getattr(model, "fallback_used", 0):
+        print(f"MediaPipe face box used on {model.fallback_used} of {len(frames)} frames (dlib found no face there)")
     print(f"Frames saved to {out}")
     model.close()
     shared.close()

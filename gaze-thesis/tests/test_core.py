@@ -69,3 +69,20 @@ def test_session_parser(tmp_path):
     assert (c.x_cm, c.y_cm, c.valid) == (15.0, 7.5, True)
     assert np.allclose(c.window, (10.5, 11.9))
     assert v.valid is False and abs(v.t_from_calib_min - 1.0) < 0.01
+
+
+def test_angle_correction_survives_head_movement():
+    """A model with a fixed angle offset: after calibration, the error stays small when the head moves."""
+    from gazecore.calibration import AngleCorrector
+    rng = np.random.default_rng(1)
+    dots = np.array([[x, y] for y in (2, 9.7, 17.4) for x in (3, 17.25, 31.5)])
+    tgt = np.repeat(dots, 30, 0)
+    groups = np.repeat(np.arange(9), 30)
+    eye = np.tile([0.0, -3.0, 60.0], (len(tgt), 1)) + rng.normal(0, .2, (len(tgt), 3))
+    offset = np.radians([2.0, -3.0])
+    F = vector_to_angles(SCR.true_gaze(eye, tgt)) + offset
+    cor = AngleCorrector(SCR, (False, -1, -1)).fit(F, eye, tgt, groups)
+    eye2 = eye + [6.0, 3.0, -8.0]                                    # the person moves after calibration
+    F2 = vector_to_angles(SCR.true_gaze(eye2, tgt)) + offset
+    err = SCR.visual_angle_deg(eye2[0], cor.predict(F2, eye2), tgt)
+    assert np.median(err) < 0.3

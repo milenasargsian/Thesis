@@ -28,7 +28,7 @@ VAL = [(x, y) for y in (.2, .4, .6, .8) for x in (.2, .4, .6, .8)]
 PROBE = [(.5, .5), (.3, .3), (.7, .3), (.3, .7), (.7, .7)]
 
 
-def make(out: Path, pid: str, rng: np.random.Generator, blocks: int = 3, fps: float = 30.0):
+def make(out: Path, pid: str, rng: np.random.Generator, blocks: int = 3, fps: float = 30.0, move_cm: float = 0.0):
     W, H, dist = 34.5, 19.4, 60.0
     scr = Screen(W, H, 0.8)
     d = out / pid
@@ -56,12 +56,14 @@ def make(out: Path, pid: str, rng: np.random.Generator, blocks: int = 3, fps: fl
     ft = np.arange(1000.0, t + 1, 1 / fps)
     np.savetxt(d / "frames.csv", np.column_stack([np.arange(len(ft)), ft]), delimiter=",", header="frame,t", comments="", fmt=["%d", "%.4f"])
     # frames inside windows, true target per frame
-    rows = [(fi, p, (ft[fi] - 1000 - 9 * 2.2) / 60) for did, ph, w0, w1, p in dots for fi in np.where((ft >= w0) & (ft <= w1))[0]]
+    rows = [(fi, p, (ft[fi] - 1000 - 9 * 2.2) / 60, ph) for did, ph, w0, w1, p in dots for fi in np.where((ft >= w0) & (ft <= w1))[0]]
     frames = np.array([r[0] for r in rows])
     tgt = np.array([[r[1][0] * W, r[1][1] * H] for r in rows])
     mins = np.clip(np.array([r[2] for r in rows]), 0, None)
     head = np.array([rng.normal(0, 2), rng.normal(-2, 1), dist + rng.normal(0, 3)])
     eye = head + np.cumsum(rng.normal(0, .02, (len(rows), 3)), 0)
+    after = np.array([r[3] != "calib" for r in rows])
+    eye[after] += np.array([move_cm, move_cm / 2, -move_cm])      # the person shifts after calibration
     ctx = np.column_stack([eye, rng.normal(0, .05, (len(rows), 3)), np.full(len(rows), .5)])
     np.savez(d / "features" / "context.npz", frame=frames, ctx=ctx, cols=np.array(["eye_x_cm", "eye_y_cm", "eye_z_cm", "head_rx", "head_ry", "head_rz", "brightness"]))
     true_vec = scr.true_gaze(eye, tgt)
@@ -88,10 +90,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data_synthetic")
     ap.add_argument("--participants", type=int, default=8)
+    ap.add_argument("--move-cm", type=float, default=0.0, help="head shift after calibration (cm)")
     a = ap.parse_args()
     rng = np.random.default_rng(17)
     for i in range(a.participants):
-        make(Path(a.out), f"s{i + 1:02d}_synthetic", rng)
+        make(Path(a.out), f"s{i + 1:02d}_synthetic", rng, move_cm=a.move_cm)
     print(f"wrote {a.participants} synthetic sessions to {a.out}/")
 
 

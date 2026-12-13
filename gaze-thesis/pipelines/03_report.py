@@ -178,16 +178,26 @@ def main():
     res = Path(a.results)
     summary, dots, pred = load(res)
     parts = sorted(summary.participant.unique())
-    screens, dists = {}, {}
+    screens, dists, people = {}, {}, {}
     for pid in parts:
         s = Session(Path(a.data) / pid)
         screens[pid], dists[pid] = s.screen, s.distance_cm
+        people.setdefault(str(s.meta.get("participant", pid)), []).append(pid)
     n = len(parts)
+    repeated = {p: v for p, v in people.items() if len(v) > 1}
+    same_person_note = ""
+    if repeated:
+        same_person_note = ("**Warning:** several sessions have the same participant ID ("
+                            + "; ".join(f"{p}: {', '.join(v)}" for p, v in repeated.items())
+                            + "). They are counted as different people, which overstates the evidence. Move pilot "
+                              "sessions out of the data folder, or give every person their own ID.\n\n")
+        print("[report] WARNING: same participant ID in several sessions: "
+              + "; ".join(f"{p}: {', '.join(v)}" for p, v in repeated.items()))
 
     # ---- single models
     val = dots[dots.phase == "val"]
     acc = describe(val, "err_deg").rename(columns={"mean": "acc_deg", "ci_low": "acc_ci_low", "ci_high": "acc_ci_high", "median": "acc_median_of_people"})
-    raw = val.groupby(["model", "participant"]).raw_err_deg.median().groupby("model").mean().rename("raw_deg")
+    raw = val.groupby(["model", "participant"]).raw_err_deg.mean().groupby("model").mean().rename("raw_deg")
     other = summary.groupby("model")[["prec_s2s_deg", "prec_sd_deg", "availability", "ms_per_frame", "cv_error_deg", "drift_slope_deg_per_min"]].mean()
     models_tab = acc.set_index("model").join(raw).join(other).reset_index().sort_values("acc_deg")
     models_tab.insert(1, "name", models_tab.model.map(NAMES))
@@ -228,7 +238,7 @@ def main():
                          f"(n = {len(rhos)}); one-sample Wilcoxon rho > 0: p = {p6:.4g}\n")
     else:
         fsum = pd.DataFrame()
-    (res / "stats.txt").write_text("".join(lines))
+    (res / "stats.txt").write_text("".join(lines), encoding="utf-8")
     figures(res, dots, models_tab, fus, top)
 
     # ---- report
@@ -239,15 +249,15 @@ def main():
         return h
     f2 = "{:.2f}"
     md = [f"# Gaze model comparison\n\n{n} participant(s). Calibration: 9 dots; test: 16 different dots; drift: probe dots "
-          f"over the session. Errors in degrees of visual angle; each participant averaged first; 95% bootstrap CI over participants.\n\n",
+          f"over the session. Errors in degrees of visual angle; each participant averaged first; 95% bootstrap CI over participants.\n\n", same_person_note,
           "## Six models\n\n",
           table(models_tab, [("Model", "name"), ("Accuracy (°)", "acc_deg"), ("95% CI low", "acc_ci_low"), ("95% CI high", "acc_ci_high"),
                              ("Raw (°)", "raw_deg"), ("Precision S2S (°)", "prec_s2s_deg"), ("Face found", "availability"),
                              ("ms / frame", "ms_per_frame"), ("Drift (°/min)", "drift_slope_deg_per_min"), ("Calib. CV (°)", "cv_error_deg")],
                 {"acc_deg": f2, "acc_ci_low": f2, "acc_ci_high": f2, "raw_deg": f2, "prec_s2s_deg": f2, "availability": "{:.0%}",
                  "ms_per_frame": "{:.0f}", "drift_slope_deg_per_min": "{:+.3f}", "cv_error_deg": f2}),
-          "\n*Raw*: no calibration (angle models: angle between predicted and true gaze direction; WebEyeTrack: its own "
-          "screen point). Models without a raw output show –.\n\n![accuracy](fig_accuracy.png)\n\n![raw vs calibrated](fig_raw_vs_calibrated.png)\n\n"
+          "\n*Raw*: the same accuracy measure without calibration (angle models: their gaze ray meets the screen; "
+          "WebEyeTrack: its own screen point). Models without a raw output show –.\n\n![accuracy](fig_accuracy.png)\n\n![raw vs calibrated](fig_raw_vs_calibrated.png)\n\n"
           "![drift](fig_drift.png)\n\n"]
     if not fsum.empty:
         md += [f"## Fusion (top-{len(top)}: {', '.join(NAMES[m] for m in top)})\n\n",
@@ -256,7 +266,7 @@ def main():
                      {"mean": f2, "ci_low": f2, "ci_high": f2}),
                "\n![fusion](fig_fusion.png)\n\n![disagreement](fig_disagreement.png)\n\n"]
     md += ["## Statistics\n\n```\n", "".join(lines), "```\n"]
-    (res / "report.md").write_text("".join(md))
+    (res / "report.md").write_text("".join(md), encoding="utf-8")
     print(models_tab[["name", "acc_deg", "raw_deg", "prec_s2s_deg", "ms_per_frame"]].to_string(index=False, float_format=lambda v: f"{v:.2f}"))
     if not fsum.empty:
         print(fsum[["name", "mean", "ci_low", "ci_high"]].to_string(index=False, float_format=lambda v: f"{v:.2f}"))

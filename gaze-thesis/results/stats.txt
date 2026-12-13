@@ -1,0 +1,31 @@
+# Statistics
+
+Units: test dots (fewer than 5 participants, so dots are the units; this overstates certainty)
+
+## Six models (H5, part 1)
+Paired comparison: 31 units x 6 methods.
+Friedman chi2(5) = 19.68, p = 0.001434, Kendall's W = 0.127
+Pairwise Wilcoxon signed-rank, Holm-adjusted p (* = p < .05):
+            gazetracking vs webeyetrack            median diff +2.57  p = 0.0005355 *
+                 eyetrax vs gazetracking           median diff -2.09  p = 0.007576 *
+                ethxgaze vs webeyetrack            median diff +1.16  p = 0.02231 *
+                 eyetrax vs l2cs                   median diff -0.57  p = 0.04632 *
+            gazetracking vs unigaze                median diff +1.68  p = 0.07304
+                ethxgaze vs gazetracking           median diff -1.08  p = 0.09148
+            gazetracking vs l2cs                   median diff +1.61  p = 0.1053
+                    l2cs vs webeyetrack            median diff +1.59  p = 0.1053
+                ethxgaze vs eyetrax                median diff +1.08  p = 0.1053
+                 unigaze vs webeyetrack            median diff +0.26  p = 0.3162
+                 eyetrax vs unigaze                median diff -0.92  p = 0.4513
+                ethxgaze vs unigaze                median diff +0.60  p = 0.7816
+                    l2cs vs unigaze                median diff +0.15  p = 1
+                 eyetrax vs webeyetrack            median diff +0.24  p = 1
+                ethxgaze vs l2cs                   median diff -0.36  p = 1
+
+## Fusion of top-3 models (eyetrax, webeyetrack, unigaze; chosen by calibration CV error)
+  'Best single model' = eyetrax: best calibration CV error, chosen before looking at test dots.
+  Inverse-error weights < EyeTrax?  median diff +0.76 deg, one-sided Wilcoxon p = 0.9307
+  Plain average < EyeTrax?  median diff +0.86 deg, one-sided Wilcoxon p = 0.9356
+
+## H6: disagreement vs error
+  Spearman rho per participant: median +0.02 (n = 2); one-sample Wilcoxon rho > 0: p = nan
