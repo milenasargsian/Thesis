@@ -60,6 +60,8 @@ gaze-thesis/
     03_report.py           step 3: compare all participants, fusion, statistics, report
     04_label_page.py       step 4: the LLM labels every element of a page (once per page)
     05_web_report.py       step 5: gaze -> page elements, attention per role, report
+  MENTOR.md                for a reviewer: how to check the study in 5 min, 15 min or fully
+  requirements-analysis.txt  small install that is enough to re-run steps 2, 3 and 5
   gazecore/                the shared library the steps use
     geometry.py            screen <-> camera coordinates, gaze rays, angles
     session.py             reads a recorded session, finds the dot time windows
@@ -326,7 +328,9 @@ The default is a free model that runs on your own laptop through **Ollama**:
    ```bash
    python pipelines/04_label_page.py --page laptops
    ```
-   About 1–5 minutes on a laptop CPU. The temperature is 0, so running it again gives the same labels.
+   About 15–40 minutes on a laptop CPU (much faster with an NVIDIA GPU). It sends the elements in
+   batches of 60 and prints a line after each batch. The temperature is 0, so running it again gives
+   the same labels.
 
 It writes `webapps/<page>/labels_llm.csv`: for every element a **role** (heading, navigation,
 body text, image/media, price, specification data, rating/review, button, form input, ad/promo,
@@ -394,6 +398,16 @@ Make a folder `webapps/<name>/` with:
 
 Then do steps 9 and 10 for it. A live website (any address outside this app) cannot be used: the
 browser does not let one site read another site's layout.
+
+### Sending the study to someone to check (e.g. your mentor)
+
+```bash
+python tools/make_share_package.py
+```
+writes `gaze-thesis-share_<date>.zip` next to the project folder: the code, `MENTOR.md`, the web
+pages with their LLM labels, the results, and every session **without its face video** (the model
+outputs are included, so the analysis can be re-run without face images or gaze models). Add
+`--with-video <session folder>` only for sessions whose person agreed to share their video.
 
 ### Optional — see what the results look like before recording anyone
 
@@ -583,6 +597,8 @@ participants the tests fall back to dots as units, which overstates certainty; t
 | One model fails, others fine | The rest of the pipeline continues without it; fix and re-run step 6 for that model only |
 | Extraction too slow | Fast models first; `--stride 2`; or a GPU (`--device cuda`) |
 | `04_label_page.py`: `cannot reach the model` | Ollama is not running or the model is not downloaded: start Ollama, run `ollama pull qwen2.5:7b` |
+| `04_label_page.py`: `did not answer within ... s` | The model is too slow on this laptop for one batch: `--batch 10`, or `ollama pull qwen2.5:3b` and `--model qwen2.5:3b`. Run the same command again: it continues from the labels already saved |
 | `04_label_page.py`: `inventory.json not found` | Step 9 first (recording app running, open /inventory) |
 | `05_web_report.py`: `no web output for ...` | Step 11 for that model |
+| A setting was typed wrongly in some sessions (camera offset, distance) | `python tools/set_meta.py cam_above_cm 1.1` (all sessions) or add `--sessions <folder>`; then steps 2, 3 and 5 again |
 | Web page task: the dots do not react to keys after the page | Click once anywhere on the dot screen; report it, it should not happen |

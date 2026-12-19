@@ -8,7 +8,7 @@
     "dpr": 1.25
   },
   "distance_cm": 45,
-  "cam_above_cm": 0.8,
+  "cam_above_cm": 1.1,
   "conditions": {
     "lighting": "indoor, ceiling light",
     "glasses": "no"

@@ -25,3 +25,4 @@ uvicorn[standard]
 pytest
 # Installed separately WITHOUT their dependency pins (README step 2):
 #   GazeTracking, L2CS-Net, unigaze, WebEyeTrack
+openpyxl

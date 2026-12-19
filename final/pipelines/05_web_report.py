@@ -244,13 +244,20 @@ def figures(out: Path, gm: pd.DataFrame, inv: dict | None, samples: pd.DataFrame
 
     # 2. attention per area: >1 = looked at more than its size on screen predicts
     if "attention_index" in gm:
-        fig, ax = plt.subplots(figsize=(7, 0.36 * len(roles) + 1.2))
+        from matplotlib.ticker import FixedLocator, NullLocator
+        ar = [r for r in roles if r != "whitespace"]                  # whitespace has no area
+        fig, ax = plt.subplots(figsize=(7, 0.36 * len(ar) + 1.2))
         for ph in PHASES:
-            g = gm[gm.phase == ph].set_index("role").reindex(roles)
-            ax.scatter(g.attention_index, range(len(roles)), s=40, color=PHASE_COLORS[ph], label=PHASE_NAMES[ph], zorder=3)
+            g = gm[gm.phase == ph].set_index("role").reindex(ar)
+            ax.scatter(g.attention_index.where(g.attention_index > 0), range(len(ar)), s=40, color=PHASE_COLORS[ph],
+                       label=PHASE_NAMES[ph], zorder=3)
         ax.axvline(1, color="#888", lw=1, ls="--")
         ax.set_xscale("log")
-        ax.set_yticks(range(len(roles)), [r.replace("_", " ") for r in roles])
+        ticks = [0.1, 0.25, 0.5, 1, 2, 4]
+        ax.xaxis.set_major_locator(FixedLocator(ticks))
+        ax.xaxis.set_minor_locator(NullLocator())
+        ax.set_xticks(ticks, [f"{t:g}" for t in ticks])
+        ax.set_yticks(range(len(ar)), [r.replace("_", " ") for r in ar])
         ax.set_xlabel("attention per screen area (share of viewing time / share of visible area), median")
         ax.grid(axis="x", color="#e6e6e6")
         ax.legend(frameon=False)
@@ -298,6 +305,7 @@ def read_label_file(p: Path, ref: pd.DataFrame) -> pd.DataFrame:
     numbers (1.0 -> 1), the keys are restored from the row order, which is the template's order."""
     h = None
     if p.suffix.lower() == ".xlsx":
+        warnings.filterwarnings("ignore", message="Data Validation extension is not supported")
         try:
             h = pd.read_excel(p, sheet_name="Labels" if "Labels" in pd.ExcelFile(p).sheet_names else 0, dtype=str)
         except ImportError:
@@ -329,15 +337,16 @@ def read_label_file(p: Path, ref: pd.DataFrame) -> pd.DataFrame:
 
 def kappa_section(d: Path, llm: pd.DataFrame) -> list[str]:
     from sklearn.metrics import cohen_kappa_score
-    humans = sorted(p for p in [*d.glob("labels_human*.csv"), *d.glob("labels_human*.xlsx")]
-                    if "TEMPLATE" not in p.name and not p.name.startswith("~$"))
+    # every labels*.csv / labels*.xlsx except the LLM's own file, the templates and Excel's lock files
+    humans = sorted(p for p in [*d.glob("labels*.csv"), *d.glob("labels*.xlsx")]
+                    if not p.stem.startswith("labels_llm") and "TEMPLATE" not in p.name and not p.name.startswith("~$"))
     lab = {"LLM": llm.set_index("key").role}
     for p in humans:
         h = read_label_file(p, llm)
         if len(h):
-            lab[p.stem.replace("labels_", "")] = h.set_index("key").role
+            lab[p.stem.replace("labels_", "") if p.stem != "labels" else "human"] = h.set_index("key").role
     if len(lab) < 2:
-        return ["*No human labels yet (webapps/<page>/labels_human1.csv, labels_human2.csv): LLM vs human agreement not computed.*\n"]
+        return ["*No human labels yet (webapps/<page>/labels_human1.xlsx, labels_human2.xlsx): LLM vs human agreement not computed.*\n"]
     lines = ["| Pair | Elements | Agreement | Cohen's kappa |\n|---|---|---|---|\n"]
     names = list(lab)
     for i in range(len(names)):

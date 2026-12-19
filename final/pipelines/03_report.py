@@ -23,7 +23,6 @@ from scipy import stats
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gazecore.fusion import FusionNet, disagreement_cm, weighted, wide_frames  # noqa: E402
-from gazecore.geometry import Screen  # noqa: E402
 from gazecore.metrics import dot_metrics  # noqa: E402
 from gazecore.models import INFOS  # noqa: E402
 from gazecore.session import Session  # noqa: E402
@@ -111,7 +110,7 @@ def figures(res: Path, dots: pd.DataFrame, models_tab: pd.DataFrame, fus: pd.Dat
         ax.text(r.acc_ci_high + 0.08, i, f"{r.acc_deg:.2f}°", va="center", fontsize=9)
     ax.set_yticks(range(len(order)), [NAMES[m] for m in order[::-1]])
     ax.set_xlabel("Error on test dots after calibration (degrees) - lower is better")
-    ax.set_title("Calibrated accuracy (mean, 95% CI; small dots = participants)", loc="left", fontweight="bold")
+    ax.set_title("Calibrated accuracy\nmean with 95% CI; small dots = participants", loc="left", fontweight="bold")
     ax.set_xlim(left=0); ax.grid(axis="y", visible=False)
     fig.tight_layout(); fig.savefig(res / "fig_accuracy.png", dpi=200); plt.close(fig)
 
@@ -125,7 +124,7 @@ def figures(res: Path, dots: pd.DataFrame, models_tab: pd.DataFrame, fus: pd.Dat
             ax.scatter(r.acc_deg, i, s=60, color=COLORS[r.model], edgecolor="#222", zorder=3, label="calibrated" if i == 0 else None)
         ax.set_yticks(range(len(rv)), [NAMES[m] for m in rv.model[::-1]])
         ax.set_xlabel("Error on test dots (degrees)"); ax.set_xlim(left=0); ax.grid(axis="y", visible=False)
-        ax.legend(frameon=False, loc="lower right")
+        ax.legend(frameon=False, loc="upper right")
         ax.set_title("Raw (as published) vs after calibration", loc="left", fontweight="bold")
         fig.tight_layout(); fig.savefig(res / "fig_raw_vs_calibrated.png", dpi=200); plt.close(fig)
 
