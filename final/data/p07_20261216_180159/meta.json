@@ -1,0 +1,60 @@
+{
+  "participant": "p07",
+  "screen": {
+    "w_px": 1536,
+    "h_px": 864,
+    "w_cm": 34.5,
+    "h_cm": 19.4,
+    "dpr": 1.25
+  },
+  "distance_cm": 60,
+  "cam_above_cm": 0.8,
+  "conditions": {
+    "lighting": "indoor, ceiling light",
+    "glasses": "no"
+  },
+  "protocol": {
+    "n_calib": 9,
+    "n_val": 16,
+    "n_probe": 5,
+    "drift_blocks": 2,
+    "filler_s": 60,
+    "letter_after_ms": 900,
+    "timeout_ms": 4000
+  },
+  "web": {
+    "page": "laptops",
+    "title": "Laptop comparison (demo shop, fictional)",
+    "free_view_s": 60,
+    "free_view_instruction": "A web page will open. Look at it as you normally would; you may scroll. Please do not click. It closes by itself after one minute.",
+    "goal_instruction": "Imagine you need a new laptop for your studies. Use the page as you like (scroll, read, compare) and choose the laptop you would buy. When you have decided, click <b>Choose this laptop</b> under it.",
+    "goal_max_s": 240,
+    "choice_selector": "[data-choice]",
+    "questionnaire": {
+      "question": "How important was each of these for your choice?",
+      "scale": [
+        "1 = not important",
+        "5 = very important"
+      ],
+      "items": [
+        "Price",
+        "Battery life",
+        "Weight",
+        "Performance (processor, memory)",
+        "Screen size",
+        "Customer rating and reviews",
+        "Warranty"
+      ]
+    },
+    "has_inventory": true
+  },
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "started": 1797429719.580071,
+  "camera": {
+    "w": 640,
+    "h": 480,
+    "fps": 37.3
+  },
+  "ended": 1797429930.495575,
+  "n_frames": 6328
+}

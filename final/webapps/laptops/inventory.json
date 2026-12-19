@@ -1,0 +1,2752 @@
+{
+ "url": "/webapps/laptops/index.html",
+ "title": "Halden Electronics: Laptops",
+ "vw": 1536,
+ "vh": 864,
+ "page_w": 1521,
+ "page_h": 2281,
+ "elements": [
+  {
+   "key": "0.0.0",
+   "tag": "div",
+   "text": "Halden",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "header > div.wrap",
+   "fixed": true,
+   "font_px": 26,
+   "bold": true,
+   "page_box": [
+    132,
+    15,
+    96,
+    38
+   ]
+  },
+  {
+   "key": "0.0.0.0",
+   "tag": "b",
+   "text": ".",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "header > div.wrap > div.logo",
+   "fixed": true,
+   "font_px": 26,
+   "bold": true,
+   "page_box": [
+    220,
+    17,
+    8,
+    34
+   ]
+  },
+  {
+   "key": "0.0.1.0",
+   "tag": "a",
+   "text": "Laptops",
+   "input_type": "",
+   "href": "#laptops",
+   "choice": "",
+   "aria": "",
+   "context": "header > div.wrap > nav",
+   "fixed": true,
+   "font_px": 16,
+   "bold": true,
+   "page_box": [
+    256,
+    22,
+    58,
+    23
+   ]
+  },
+  {
+   "key": "0.0.1.1",
+   "tag": "a",
+   "text": "Phones",
+   "input_type": "",
+   "href": "#phones",
+   "choice": "",
+   "aria": "",
+   "context": "header > div.wrap > nav",
+   "fixed": true,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    336,
+    22,
+    52,
+    23
+   ]
+  },
+  {
+   "key": "0.0.1.2",
+   "tag": "a",
+   "text": "Audio",
+   "input_type": "",
+   "href": "#audio",
+   "choice": "",
+   "aria": "",
+   "context": "header > div.wrap > nav",
+   "fixed": true,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    409,
+    22,
+    42,
+    23
+   ]
+  },
+  {
+   "key": "0.0.1.3",
+   "tag": "a",
+   "text": "Deals",
+   "input_type": "",
+   "href": "#deals",
+   "choice": "",
+   "aria": "",
+   "context": "header > div.wrap > nav",
+   "fixed": true,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    473,
+    22,
+    38,
+    23
+   ]
+  },
+  {
+   "key": "0.0.1.4",
+   "tag": "a",
+   "text": "Support",
+   "input_type": "",
+   "href": "#support",
+   "choice": "",
+   "aria": "",
+   "context": "header > div.wrap > nav",
+   "fixed": true,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    534,
+    22,
+    57,
+    23
+   ]
+  },
+  {
+   "key": "0.0.2",
+   "tag": "input",
+   "text": "Search products",
+   "input_type": "search",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "header > div.wrap",
+   "fixed": true,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    971,
+    13,
+    300,
+    43
+   ]
+  },
+  {
+   "key": "0.0.3",
+   "tag": "button",
+   "text": "Cart (0)",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "header > div.wrap",
+   "fixed": true,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    1299,
+    13,
+    89,
+    43
+   ]
+  },
+  {
+   "key": "1.0",
+   "tag": "div",
+   "text": "Home › Computers › Laptops",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap",
+   "fixed": false,
+   "font_px": 13,
+   "bold": false,
+   "page_box": [
+    132,
+    87,
+    1256,
+    19
+   ]
+  },
+  {
+   "key": "1.1",
+   "tag": "h1",
+   "text": "Choose a laptop for study and work",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap",
+   "fixed": false,
+   "font_px": 34,
+   "bold": true,
+   "page_box": [
+    132,
+    112,
+    1256,
+    49
+   ]
+  },
+  {
+   "key": "1.2",
+   "tag": "p",
+   "text": "Four laptops our team recommends for students this semester. All prices include VAT; delivery in Yerevan is free.",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap",
+   "fixed": false,
+   "font_px": 17,
+   "bold": false,
+   "page_box": [
+    132,
+    167,
+    900,
+    25
+   ]
+  },
+  {
+   "key": "1.3.0.0",
+   "tag": "strong",
+   "text": "Winter sale: up to 13% off selected laptops",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.promo > div",
+   "fixed": false,
+   "font_px": 20,
+   "bold": true,
+   "page_box": [
+    155,
+    227,
+    403,
+    26
+   ]
+  },
+  {
+   "key": "1.3.0.2",
+   "tag": "span",
+   "text": "Offer ends Sunday. Discount already applied to marked prices.",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.promo > div",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    155,
+    256,
+    439,
+    22
+   ]
+  },
+  {
+   "key": "1.3.1",
+   "tag": "div",
+   "text": "WINTER13",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.promo",
+   "fixed": false,
+   "font_px": 16,
+   "bold": true,
+   "page_box": [
+    1259,
+    236,
+    106,
+    33
+   ]
+  },
+  {
+   "key": "1.4.0.0",
+   "tag": "div",
+   "text": "Best seller",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 13,
+   "bold": true,
+   "page_box": [
+    151,
+    336,
+    82,
+    25
+   ]
+  },
+  {
+   "key": "1.4.0.1",
+   "tag": "svg",
+   "text": "Aster 14 laptop",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "Aster 14 laptop",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    151,
+    369,
+    261,
+    120
+   ]
+  },
+  {
+   "key": "1.4.0.2",
+   "tag": "h2",
+   "text": "Aster 14",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 22,
+   "bold": true,
+   "page_box": [
+    151,
+    497,
+    261,
+    32
+   ]
+  },
+  {
+   "key": "1.4.0.3",
+   "tag": "div",
+   "text": "4.2 (512 reviews)",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 14,
+   "bold": false,
+   "page_box": [
+    151,
+    537,
+    261,
+    23
+   ]
+  },
+  {
+   "key": "1.4.0.3.0",
+   "tag": "span",
+   "text": "★★★★☆",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > div.rating",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    151,
+    538,
+    72,
+    22
+   ]
+  },
+  {
+   "key": "1.4.0.4",
+   "tag": "div",
+   "text": "349 000",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 28,
+   "bold": true,
+   "page_box": [
+    151,
+    568,
+    261,
+    41
+   ]
+  },
+  {
+   "key": "1.4.0.4.0",
+   "tag": "small",
+   "text": "AMD",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > div.price",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    268,
+    583,
+    35,
+    20
+   ]
+  },
+  {
+   "key": "1.4.0.5.0",
+   "tag": "li",
+   "text": "6-core processor, 16 GB memory",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    169,
+    621,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.0.5.1",
+   "tag": "li",
+   "text": "512 GB storage",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    169,
+    645,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.0.5.2",
+   "tag": "li",
+   "text": "Battery up to 9 hours",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    169,
+    668,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.0.5.3",
+   "tag": "li",
+   "text": "14″ screen, 1.6 kg",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    169,
+    692,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.0.6",
+   "tag": "button",
+   "text": "Choose this laptop",
+   "input_type": "",
+   "href": "",
+   "choice": "aster-14",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 16,
+   "bold": true,
+   "page_box": [
+    151,
+    730,
+    261,
+    46
+   ]
+  },
+  {
+   "key": "1.4.0.7",
+   "tag": "div",
+   "text": "Free delivery · 1-year warranty",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 12,
+   "bold": false,
+   "page_box": [
+    151,
+    783,
+    261,
+    17
+   ]
+  },
+  {
+   "key": "1.4.1.0",
+   "tag": "div",
+   "text": "Sale −13%",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 13,
+   "bold": true,
+   "page_box": [
+    470,
+    336,
+    84,
+    25
+   ]
+  },
+  {
+   "key": "1.4.1.1",
+   "tag": "svg",
+   "text": "Lumen Air 13 laptop",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "Lumen Air 13 laptop",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    470,
+    369,
+    261,
+    120
+   ]
+  },
+  {
+   "key": "1.4.1.2",
+   "tag": "h2",
+   "text": "Lumen Air 13",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 22,
+   "bold": true,
+   "page_box": [
+    470,
+    497,
+    261,
+    32
+   ]
+  },
+  {
+   "key": "1.4.1.3",
+   "tag": "div",
+   "text": "4.6 (208 reviews)",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 14,
+   "bold": false,
+   "page_box": [
+    470,
+    537,
+    261,
+    23
+   ]
+  },
+  {
+   "key": "1.4.1.3.0",
+   "tag": "span",
+   "text": "★★★★★",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > div.rating",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    470,
+    538,
+    72,
+    22
+   ]
+  },
+  {
+   "key": "1.4.1.4",
+   "tag": "div",
+   "text": "459 000",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 28,
+   "bold": true,
+   "page_box": [
+    470,
+    568,
+    261,
+    41
+   ]
+  },
+  {
+   "key": "1.4.1.4.0",
+   "tag": "small",
+   "text": "AMD",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > div.price",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    587,
+    583,
+    35,
+    20
+   ]
+  },
+  {
+   "key": "1.4.1.4.1",
+   "tag": "span",
+   "text": "529 000",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > div.price",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    630,
+    583,
+    53,
+    20
+   ]
+  },
+  {
+   "key": "1.4.1.5.0",
+   "tag": "li",
+   "text": "8-core processor, 16 GB memory",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    488,
+    621,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.1.5.1",
+   "tag": "li",
+   "text": "512 GB storage",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    488,
+    645,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.1.5.2",
+   "tag": "li",
+   "text": "Battery up to 15 hours",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    488,
+    668,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.1.5.3",
+   "tag": "li",
+   "text": "13.3″ screen, 1.1 kg",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    488,
+    692,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.1.6",
+   "tag": "button",
+   "text": "Choose this laptop",
+   "input_type": "",
+   "href": "",
+   "choice": "lumen-air-13",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 16,
+   "bold": true,
+   "page_box": [
+    470,
+    730,
+    261,
+    46
+   ]
+  },
+  {
+   "key": "1.4.1.7",
+   "tag": "div",
+   "text": "Free delivery · 2-year warranty",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 12,
+   "bold": false,
+   "page_box": [
+    470,
+    783,
+    261,
+    17
+   ]
+  },
+  {
+   "key": "1.4.2.0",
+   "tag": "div",
+   "text": "Most powerful",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 13,
+   "bold": true,
+   "page_box": [
+    789,
+    336,
+    110,
+    25
+   ]
+  },
+  {
+   "key": "1.4.2.1",
+   "tag": "svg",
+   "text": "Corvo Pro 15 laptop",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "Corvo Pro 15 laptop",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    789,
+    369,
+    261,
+    120
+   ]
+  },
+  {
+   "key": "1.4.2.2",
+   "tag": "h2",
+   "text": "Corvo Pro 15",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 22,
+   "bold": true,
+   "page_box": [
+    789,
+    497,
+    261,
+    32
+   ]
+  },
+  {
+   "key": "1.4.2.3",
+   "tag": "div",
+   "text": "4.4 (167 reviews)",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 14,
+   "bold": false,
+   "page_box": [
+    789,
+    537,
+    261,
+    23
+   ]
+  },
+  {
+   "key": "1.4.2.3.0",
+   "tag": "span",
+   "text": "★★★★☆",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > div.rating",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    789,
+    538,
+    72,
+    22
+   ]
+  },
+  {
+   "key": "1.4.2.4",
+   "tag": "div",
+   "text": "529 000",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 28,
+   "bold": true,
+   "page_box": [
+    789,
+    568,
+    261,
+    41
+   ]
+  },
+  {
+   "key": "1.4.2.4.0",
+   "tag": "small",
+   "text": "AMD",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > div.price",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    905,
+    583,
+    35,
+    20
+   ]
+  },
+  {
+   "key": "1.4.2.5.0",
+   "tag": "li",
+   "text": "12-core processor, 32 GB memory",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    807,
+    621,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.2.5.1",
+   "tag": "li",
+   "text": "1 TB storage",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    807,
+    645,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.2.5.2",
+   "tag": "li",
+   "text": "Battery up to 7 hours",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    807,
+    668,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.2.5.3",
+   "tag": "li",
+   "text": "15.6″ screen, 1.9 kg",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    807,
+    692,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.2.6",
+   "tag": "button",
+   "text": "Choose this laptop",
+   "input_type": "",
+   "href": "",
+   "choice": "corvo-pro-15",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 16,
+   "bold": true,
+   "page_box": [
+    789,
+    730,
+    261,
+    46
+   ]
+  },
+  {
+   "key": "1.4.2.7",
+   "tag": "div",
+   "text": "Free delivery · 2-year warranty",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 12,
+   "bold": false,
+   "page_box": [
+    789,
+    783,
+    261,
+    17
+   ]
+  },
+  {
+   "key": "1.4.3.0",
+   "tag": "div",
+   "text": "Editor's choice",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 13,
+   "bold": true,
+   "page_box": [
+    1108,
+    336,
+    108,
+    25
+   ]
+  },
+  {
+   "key": "1.4.3.1",
+   "tag": "svg",
+   "text": "Tessera 16 laptop",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "Tessera 16 laptop",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    1108,
+    369,
+    261,
+    120
+   ]
+  },
+  {
+   "key": "1.4.3.2",
+   "tag": "h2",
+   "text": "Tessera 16",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 22,
+   "bold": true,
+   "page_box": [
+    1108,
+    497,
+    261,
+    32
+   ]
+  },
+  {
+   "key": "1.4.3.3",
+   "tag": "div",
+   "text": "4.8 (94 reviews)",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 14,
+   "bold": false,
+   "page_box": [
+    1108,
+    537,
+    261,
+    23
+   ]
+  },
+  {
+   "key": "1.4.3.3.0",
+   "tag": "span",
+   "text": "★★★★★",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > div.rating",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    1108,
+    538,
+    72,
+    22
+   ]
+  },
+  {
+   "key": "1.4.3.4",
+   "tag": "div",
+   "text": "619 000",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 28,
+   "bold": true,
+   "page_box": [
+    1108,
+    568,
+    261,
+    41
+   ]
+  },
+  {
+   "key": "1.4.3.4.0",
+   "tag": "small",
+   "text": "AMD",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > div.price",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    1221,
+    583,
+    35,
+    20
+   ]
+  },
+  {
+   "key": "1.4.3.5.0",
+   "tag": "li",
+   "text": "10-core processor, 32 GB memory",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    1126,
+    621,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.3.5.1",
+   "tag": "li",
+   "text": "1 TB storage",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    1126,
+    645,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.3.5.2",
+   "tag": "li",
+   "text": "Battery up to 12 hours",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    1126,
+    668,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.3.5.3",
+   "tag": "li",
+   "text": "16″ screen, 1.7 kg",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card > ul",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    1126,
+    692,
+    243,
+    22
+   ]
+  },
+  {
+   "key": "1.4.3.6",
+   "tag": "button",
+   "text": "Choose this laptop",
+   "input_type": "",
+   "href": "",
+   "choice": "tessera-16",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 16,
+   "bold": true,
+   "page_box": [
+    1108,
+    730,
+    261,
+    46
+   ]
+  },
+  {
+   "key": "1.4.3.7",
+   "tag": "div",
+   "text": "Free delivery · 3-year warranty",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > div.cards > article.card",
+   "fixed": false,
+   "font_px": 12,
+   "bold": false,
+   "page_box": [
+    1108,
+    783,
+    261,
+    17
+   ]
+  },
+  {
+   "key": "1.5.0",
+   "tag": "h3",
+   "text": "Compare all specifications",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section",
+   "fixed": false,
+   "font_px": 24,
+   "bold": true,
+   "page_box": [
+    132,
+    864,
+    1256,
+    35
+   ]
+  },
+  {
+   "key": "1.5.1.0.0.0",
+   "tag": "th",
+   "text": "Specification",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    133,
+    913,
+    275,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.0.1",
+   "tag": "th",
+   "text": "Aster 14",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    407,
+    913,
+    202,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.0.2",
+   "tag": "th",
+   "text": "Lumen Air 13",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    609,
+    913,
+    276,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.0.3",
+   "tag": "th",
+   "text": "Corvo Pro 15",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    886,
+    913,
+    273,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.0.4",
+   "tag": "th",
+   "text": "Tessera 16",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    1158,
+    913,
+    230,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.1.0",
+   "tag": "td",
+   "text": "Price (AMD)",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    133,
+    959,
+    275,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.1.1",
+   "tag": "td",
+   "text": "349 000",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    407,
+    959,
+    202,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.1.2",
+   "tag": "td",
+   "text": "459 000",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    609,
+    959,
+    276,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.1.3",
+   "tag": "td",
+   "text": "529 000",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    886,
+    959,
+    273,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.1.4",
+   "tag": "td",
+   "text": "619 000",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    1158,
+    959,
+    230,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.2.0",
+   "tag": "td",
+   "text": "Processor",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    133,
+    1006,
+    275,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.2.1",
+   "tag": "td",
+   "text": "6 cores",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    407,
+    1006,
+    202,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.2.2",
+   "tag": "td",
+   "text": "8 cores",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    609,
+    1006,
+    276,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.2.3",
+   "tag": "td",
+   "text": "12 cores",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    886,
+    1006,
+    273,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.2.4",
+   "tag": "td",
+   "text": "10 cores",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    1158,
+    1006,
+    230,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.3.0",
+   "tag": "td",
+   "text": "Memory",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    133,
+    1052,
+    275,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.3.1",
+   "tag": "td",
+   "text": "16 GB",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    407,
+    1052,
+    202,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.3.2",
+   "tag": "td",
+   "text": "16 GB",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    609,
+    1052,
+    276,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.3.3",
+   "tag": "td",
+   "text": "32 GB",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    886,
+    1052,
+    273,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.3.4",
+   "tag": "td",
+   "text": "32 GB",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    1158,
+    1052,
+    230,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.4.0",
+   "tag": "td",
+   "text": "Storage",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    133,
+    1099,
+    275,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.4.1",
+   "tag": "td",
+   "text": "512 GB",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    407,
+    1099,
+    202,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.4.2",
+   "tag": "td",
+   "text": "512 GB",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    609,
+    1099,
+    276,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.4.3",
+   "tag": "td",
+   "text": "1 TB",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    886,
+    1099,
+    273,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.4.4",
+   "tag": "td",
+   "text": "1 TB",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    1158,
+    1099,
+    230,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.5.0",
+   "tag": "td",
+   "text": "Battery life",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    133,
+    1146,
+    275,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.5.1",
+   "tag": "td",
+   "text": "9 h",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    407,
+    1146,
+    202,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.5.2",
+   "tag": "td",
+   "text": "15 h",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    609,
+    1146,
+    276,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.5.3",
+   "tag": "td",
+   "text": "7 h",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    886,
+    1146,
+    273,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.5.4",
+   "tag": "td",
+   "text": "12 h",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    1158,
+    1146,
+    230,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.6.0",
+   "tag": "td",
+   "text": "Weight",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    133,
+    1192,
+    275,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.6.1",
+   "tag": "td",
+   "text": "1.6 kg",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    407,
+    1192,
+    202,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.6.2",
+   "tag": "td",
+   "text": "1.1 kg",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    609,
+    1192,
+    276,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.6.3",
+   "tag": "td",
+   "text": "1.9 kg",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    886,
+    1192,
+    273,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.6.4",
+   "tag": "td",
+   "text": "1.7 kg",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    1158,
+    1192,
+    230,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.7.0",
+   "tag": "td",
+   "text": "Screen",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    133,
+    1239,
+    275,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.7.1",
+   "tag": "td",
+   "text": "14″",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    407,
+    1239,
+    202,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.7.2",
+   "tag": "td",
+   "text": "13.3″",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    609,
+    1239,
+    276,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.7.3",
+   "tag": "td",
+   "text": "15.6″",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    886,
+    1239,
+    273,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.7.4",
+   "tag": "td",
+   "text": "16″",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    1158,
+    1239,
+    230,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.8.0",
+   "tag": "td",
+   "text": "Warranty",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    133,
+    1285,
+    275,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.8.1",
+   "tag": "td",
+   "text": "1 year",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    407,
+    1285,
+    202,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.8.2",
+   "tag": "td",
+   "text": "2 years",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    609,
+    1285,
+    276,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.8.3",
+   "tag": "td",
+   "text": "2 years",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": false,
+   "page_box": [
+    886,
+    1285,
+    273,
+    47
+   ]
+  },
+  {
+   "key": "1.5.1.0.8.4",
+   "tag": "td",
+   "text": "3 years",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section > table > tbody > tr",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    1158,
+    1285,
+    230,
+    47
+   ]
+  },
+  {
+   "key": "1.6.0.0",
+   "tag": "h3",
+   "text": "What customers say",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.two > div",
+   "fixed": false,
+   "font_px": 24,
+   "bold": true,
+   "page_box": [
+    132,
+    1376,
+    848,
+    35
+   ]
+  },
+  {
+   "key": "1.6.0.1.0.0.0",
+   "tag": "span",
+   "text": "★★★★★",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "div > div.reviews > div.review > div.rating",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    151,
+    1443,
+    72,
+    22
+   ]
+  },
+  {
+   "key": "1.6.0.1.0.1",
+   "tag": "p",
+   "text": "“The Lumen Air lasts a full day of lectures and weighs almost nothing in my bag.”",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section.two > div > div.reviews > div.review",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    151,
+    1481,
+    810,
+    23
+   ]
+  },
+  {
+   "key": "1.6.0.1.0.2",
+   "tag": "div",
+   "text": "Ani, student · Lumen Air 13",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section.two > div > div.reviews > div.review",
+   "fixed": false,
+   "font_px": 13,
+   "bold": false,
+   "page_box": [
+    151,
+    1520,
+    810,
+    19
+   ]
+  },
+  {
+   "key": "1.6.0.1.1.0.0",
+   "tag": "span",
+   "text": "★★★★☆",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "div > div.reviews > div.review > div.rating",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    151,
+    1587,
+    72,
+    22
+   ]
+  },
+  {
+   "key": "1.6.0.1.1.1",
+   "tag": "p",
+   "text": "“Corvo Pro handles video editing easily, but the battery needs a charger by the afternoon.”",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section.two > div > div.reviews > div.review",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    151,
+    1626,
+    810,
+    23
+   ]
+  },
+  {
+   "key": "1.6.0.1.1.2",
+   "tag": "div",
+   "text": "David, designer · Corvo Pro 15",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section.two > div > div.reviews > div.review",
+   "fixed": false,
+   "font_px": 13,
+   "bold": false,
+   "page_box": [
+    151,
+    1665,
+    810,
+    19
+   ]
+  },
+  {
+   "key": "1.6.0.1.2.0.0",
+   "tag": "span",
+   "text": "★★★★☆",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "div > div.reviews > div.review > div.rating",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    151,
+    1732,
+    72,
+    22
+   ]
+  },
+  {
+   "key": "1.6.0.1.2.1",
+   "tag": "p",
+   "text": "“Aster 14 is good value. The screen could be brighter, but for notes and coding it is fine.”",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section.two > div > div.reviews > div.review",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    151,
+    1771,
+    810,
+    23
+   ]
+  },
+  {
+   "key": "1.6.0.1.2.2",
+   "tag": "div",
+   "text": "Mariam, engineering student · Aster 14",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "section.two > div > div.reviews > div.review",
+   "fixed": false,
+   "font_px": 13,
+   "bold": false,
+   "page_box": [
+    151,
+    1810,
+    810,
+    19
+   ]
+  },
+  {
+   "key": "1.6.1.0",
+   "tag": "div",
+   "text": "One year of accidental damage cover for 19 000 AMD.",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.two > aside.side",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    1008,
+    1376,
+    380,
+    189
+   ]
+  },
+  {
+   "key": "1.6.1.0.0",
+   "tag": "div",
+   "text": "Sponsored",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.two > aside.side > div.ad",
+   "fixed": false,
+   "font_px": 11,
+   "bold": false,
+   "page_box": [
+    1028,
+    1396,
+    340,
+    16
+   ]
+  },
+  {
+   "key": "1.6.1.0.1",
+   "tag": "strong",
+   "text": "Protect your laptop",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.two > aside.side > div.ad",
+   "fixed": false,
+   "font_px": 20,
+   "bold": true,
+   "page_box": [
+    1028,
+    1416,
+    340,
+    29
+   ]
+  },
+  {
+   "key": "1.6.1.0.3",
+   "tag": "button",
+   "text": "Add cover",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.two > aside.side > div.ad",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    1028,
+    1507,
+    101,
+    38
+   ]
+  },
+  {
+   "key": "1.6.1.1.0",
+   "tag": "strong",
+   "text": "Student discount",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.two > aside.side > div.student",
+   "fixed": false,
+   "font_px": 16,
+   "bold": true,
+   "page_box": [
+    1027,
+    1603,
+    128,
+    22
+   ]
+  },
+  {
+   "key": "1.6.1.1.1",
+   "tag": "p",
+   "text": "Verify with your university email and save an extra 5%.",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.two > aside.side > div.student",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    1027,
+    1641,
+    342,
+    46
+   ]
+  },
+  {
+   "key": "1.6.1.1.2",
+   "tag": "input",
+   "text": "name@university.am",
+   "input_type": "email",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.two > aside.side > div.student",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    1027,
+    1712,
+    342,
+    45
+   ]
+  },
+  {
+   "key": "1.6.1.1.3",
+   "tag": "button",
+   "text": "Verify",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.two > aside.side > div.student",
+   "fixed": false,
+   "font_px": 15,
+   "bold": true,
+   "page_box": [
+    1027,
+    1765,
+    73,
+    40
+   ]
+  },
+  {
+   "key": "1.7.0",
+   "tag": "h3",
+   "text": "Questions",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.faq",
+   "fixed": false,
+   "font_px": 24,
+   "bold": true,
+   "page_box": [
+    132,
+    1889,
+    1256,
+    35
+   ]
+  },
+  {
+   "key": "1.7.1.0",
+   "tag": "summary",
+   "text": "Can I return a laptop?",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.faq > details",
+   "fixed": false,
+   "font_px": 16,
+   "bold": true,
+   "page_box": [
+    151,
+    1953,
+    1218,
+    23
+   ]
+  },
+  {
+   "key": "1.7.1.1",
+   "tag": "p",
+   "text": "Yes, within 14 days if it is undamaged and in its original box.",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.faq > details",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    151,
+    1992,
+    1218,
+    23
+   ]
+  },
+  {
+   "key": "1.7.2.0",
+   "tag": "summary",
+   "text": "Do you offer payment in instalments?",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.faq > details",
+   "fixed": false,
+   "font_px": 16,
+   "bold": true,
+   "page_box": [
+    151,
+    2016,
+    1218,
+    23
+   ]
+  },
+  {
+   "key": "1.7.2.1",
+   "tag": "p",
+   "text": "Yes, 6 or 12 monthly payments with partner banks, subject to approval.",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.faq > details",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    151,
+    2055,
+    1218,
+    23
+   ]
+  },
+  {
+   "key": "1.7.3.0",
+   "tag": "summary",
+   "text": "How long does delivery take?",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.faq > details",
+   "fixed": false,
+   "font_px": 16,
+   "bold": true,
+   "page_box": [
+    151,
+    2079,
+    1218,
+    23
+   ]
+  },
+  {
+   "key": "1.7.3.1",
+   "tag": "p",
+   "text": "1–2 working days in Yerevan, 3–5 days in other regions.",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "main.wrap > section.faq > details",
+   "fixed": false,
+   "font_px": 16,
+   "bold": false,
+   "page_box": [
+    151,
+    2118,
+    1218,
+    23
+   ]
+  },
+  {
+   "key": "2.0.0.0",
+   "tag": "a",
+   "text": "Terms of sale",
+   "input_type": "",
+   "href": "#terms",
+   "choice": "",
+   "aria": "",
+   "context": "footer > div.wrap > div.links",
+   "fixed": false,
+   "font_px": 13,
+   "bold": false,
+   "page_box": [
+    132,
+    2193,
+    74,
+    19
+   ]
+  },
+  {
+   "key": "2.0.0.1",
+   "tag": "a",
+   "text": "Privacy",
+   "input_type": "",
+   "href": "#privacy",
+   "choice": "",
+   "aria": "",
+   "context": "footer > div.wrap > div.links",
+   "fixed": false,
+   "font_px": 13,
+   "bold": false,
+   "page_box": [
+    225,
+    2193,
+    40,
+    19
+   ]
+  },
+  {
+   "key": "2.0.0.2",
+   "tag": "a",
+   "text": "Warranty conditions",
+   "input_type": "",
+   "href": "#warranty",
+   "choice": "",
+   "aria": "",
+   "context": "footer > div.wrap > div.links",
+   "fixed": false,
+   "font_px": 13,
+   "bold": false,
+   "page_box": [
+    283,
+    2193,
+    115,
+    19
+   ]
+  },
+  {
+   "key": "2.0.0.3",
+   "tag": "a",
+   "text": "Contact",
+   "input_type": "",
+   "href": "#contact",
+   "choice": "",
+   "aria": "",
+   "context": "footer > div.wrap > div.links",
+   "fixed": false,
+   "font_px": 13,
+   "bold": false,
+   "page_box": [
+    416,
+    2193,
+    44,
+    19
+   ]
+  },
+  {
+   "key": "2.0.1",
+   "tag": "div",
+   "text": "Halden Electronics is a fictional shop created for a research study. Prices and products are not real. Warranty applies to manufacturing defects only; batteries are covered for 12 months.",
+   "input_type": "",
+   "href": "",
+   "choice": "",
+   "aria": "",
+   "context": "footer > div.wrap",
+   "fixed": false,
+   "font_px": 13,
+   "bold": false,
+   "page_box": [
+    132,
+    2222,
+    1256,
+    19
+   ]
+  }
+ ],
+ "page": "laptops",
+ "screen": {
+  "w": 1536,
+  "h": 864
+ },
+ "saved": "2026-12-15T20:28:27.532Z"
+}

@@ -1,0 +1,145 @@
+key,tag,text,role,option,attribute,meaning,llm,unlabelled
+0.0.0,div,Halden,heading,,,Website name,qwen2.5:7b,False
+0.0.0.0,b,.,heading,,,Website name,qwen2.5:7b,False
+0.0.1.0,a,Laptops,navigation,,,Navigation link,qwen2.5:7b,False
+0.0.1.1,a,Phones,navigation,,,Navigation link,qwen2.5:7b,False
+0.0.1.2,a,Audio,navigation,,,Navigation link,qwen2.5:7b,False
+0.0.1.3,a,Deals,navigation,,,Navigation link,qwen2.5:7b,False
+0.0.1.4,a,Support,navigation,,,Navigation link,qwen2.5:7b,False
+0.0.2,input,Search products,form_input,,,Search input field,qwen2.5:7b,False
+0.0.3,button,Cart (0),button_cta,,,Cart button,qwen2.5:7b,False
+1.0,div,Home › Computers › Laptops,navigation,,,Breadcrumbs,qwen2.5:7b,False
+1.1,h1,Choose a laptop for study and work,heading,,,Page title,qwen2.5:7b,False
+1.2,p,Four laptops our team recommends for students this semester. All prices include ,body_text,,,Page description,qwen2.5:7b,False
+1.3.0.0,strong,Winter sale: up to 13% off selected laptops,ad_promo,,,Sale promotion,qwen2.5:7b,False
+1.3.0.2,span,Offer ends Sunday. Discount already applied to marked prices.,ad_promo,,,Sale promotion,qwen2.5:7b,False
+1.3.1,div,WINTER13,ad_promo,,,Sale promotion,qwen2.5:7b,False
+1.4.0.0,div,Best seller,rating_review,aster-14,,Best seller badge,qwen2.5:7b,False
+1.4.0.1,svg,Aster 14 laptop,image_media,aster-14,,Product image,qwen2.5:7b,False
+1.4.0.2,h2,Aster 14,heading,aster-14,,Product name,qwen2.5:7b,False
+1.4.0.3,div,4.2 (512 reviews),rating_review,aster-14,Customer rating and reviews,Customer rating and reviews,qwen2.5:7b,False
+1.4.0.3.0,span,★★★★☆,rating_review,aster-14,Customer rating and reviews,Customer rating stars,qwen2.5:7b,False
+1.4.0.4,div,349 000,price,aster-14,Price,Price of the Aster 14 laptop,qwen2.5:7b,False
+1.4.0.4.0,small,AMD,spec_data,aster-14,"Performance (processor, memory)",Processor and memory of the Aster 14 laptop,qwen2.5:7b,False
+1.4.0.5.0,li,"6-core processor, 16 GB memory",spec_data,aster-14,"Performance (processor, memory)",Processor and memory of the Aster 14 laptop,qwen2.5:7b,False
+1.4.0.5.1,li,512 GB storage,spec_data,aster-14,Weight,Storage of the Aster 14 laptop,qwen2.5:7b,False
+1.4.0.5.2,li,Battery up to 9 hours,spec_data,aster-14,Battery life,Battery life of the Aster 14 laptop,qwen2.5:7b,False
+1.4.0.5.3,li,"14″ screen, 1.6 kg",spec_data,aster-14,Screen size,Screen size and weight of the Aster 14 laptop,qwen2.5:7b,False
+1.4.0.6,button,Choose this laptop,button_cta,aster-14,,Choose this laptop button for Aster 14,qwen2.5:7b,False
+1.4.0.7,div,Free delivery · 1-year warranty,fine_print,aster-14,,Free delivery and warranty information for Aster 14,qwen2.5:7b,False
+1.4.1.0,div,Sale −13%,price,lumen-air-13,Price,Sale price of the Lumen Air 13 laptop,qwen2.5:7b,False
+1.4.1.1,svg,Lumen Air 13 laptop,image_media,lumen-air-13,,Lumen Air 13 laptop image,qwen2.5:7b,False
+1.4.1.2,h2,Lumen Air 13,heading,lumen-air-13,,Lumen Air 13 laptop title,qwen2.5:7b,False
+1.4.1.3,div,4.6 (208 reviews),rating_review,lumen-air-13,Customer rating and reviews,Customer rating and reviews for Lumen Air 13 laptop,qwen2.5:7b,False
+1.4.1.3.0,span,★★★★★,rating_review,lumen-air-13,Customer rating and reviews,Customer rating stars for Lumen Air 13 laptop,qwen2.5:7b,False
+1.4.1.4,div,459 000,price,lumen-air-13,Price,Original price of the Lumen Air 13 laptop,qwen2.5:7b,False
+1.4.1.4.0,small,AMD,spec_data,lumen-air-13,"Performance (processor, memory)",Processor and memory of the Lumen Air 13 laptop,qwen2.5:7b,False
+1.4.1.4.1,span,529 000,price,lumen-air-13,Price,Original price of the Lumen Air 13 laptop,qwen2.5:7b,False
+1.4.1.5.0,li,"8-core processor, 16 GB memory",spec_data,lumen-air-13,"Performance (processor, memory)",Processor and memory of the Lumen Air 13 laptop,qwen2.5:7b,False
+1.4.1.5.1,li,512 GB storage,spec_data,lumen-air-13,Weight,Storage of the Lumen Air 13 laptop,qwen2.5:7b,False
+1.4.1.5.2,li,Battery up to 15 hours,spec_data,lumen-air-13,Battery life,Battery life of the Lumen Air 13 laptop,qwen2.5:7b,False
+1.4.1.5.3,li,"13.3″ screen, 1.1 kg",spec_data,lumen-air-13,Screen size,Screen size and weight of the Lumen Air 13 laptop,qwen2.5:7b,False
+1.4.1.6,button,Choose this laptop,button_cta,lumen-air-13,,Choose this laptop button,qwen2.5:7b,False
+1.4.1.7,div,Free delivery · 2-year warranty,fine_print,lumen-air-13,,Free delivery and warranty text,qwen2.5:7b,False
+1.4.2.0,div,Most powerful,rating_review,corvo-pro-15,Customer rating and reviews,Corvo Pro 15 rating,qwen2.5:7b,False
+1.4.2.1,svg,Corvo Pro 15 laptop,image_media,corvo-pro-15,,Corvo Pro 15 laptop image,qwen2.5:7b,False
+1.4.2.2,h2,Corvo Pro 15,heading,corvo-pro-15,,Corvo Pro 15 heading,qwen2.5:7b,False
+1.4.2.3,div,4.4 (167 reviews),rating_review,corvo-pro-15,Customer rating and reviews,Corvo Pro 15 reviews,qwen2.5:7b,False
+1.4.2.3.0,span,★★★★☆,rating_review,corvo-pro-15,Customer rating and reviews,Corvo Pro 15 rating stars,qwen2.5:7b,False
+1.4.2.4,div,529 000,price,corvo-pro-15,Price,Corvo Pro 15 price,qwen2.5:7b,False
+1.4.2.4.0,small,AMD,fine_print,corvo-pro-15,Price,Corvo Pro 15 price details,qwen2.5:7b,False
+1.4.2.5.0,li,"12-core processor, 32 GB memory",spec_data,corvo-pro-15,"Performance (processor, memory)",Corvo Pro 15 processor and memory,qwen2.5:7b,False
+1.4.2.5.1,li,1 TB storage,spec_data,corvo-pro-15,Warranty,Corvo Pro 15 storage,qwen2.5:7b,False
+1.4.2.5.2,li,Battery up to 7 hours,spec_data,corvo-pro-15,Battery life,Corvo Pro 15 battery life,qwen2.5:7b,False
+1.4.2.5.3,li,"15.6″ screen, 1.9 kg",spec_data,corvo-pro-15,Screen size,Corvo Pro 15 screen size and weight,qwen2.5:7b,False
+1.4.2.6,button,Choose this laptop,button_cta,corvo-pro-15,,Choose this laptop button,qwen2.5:7b,False
+1.4.2.7,div,Free delivery · 2-year warranty,fine_print,corvo-pro-15,,Free delivery and warranty text,qwen2.5:7b,False
+1.4.3.0,div,Editor's choice,rating_review,tessera-16,Customer rating and reviews,Tessera 16 rating,qwen2.5:7b,False
+1.4.3.1,svg,Tessera 16 laptop,image_media,tessera-16,,Tessera 16 laptop image,qwen2.5:7b,False
+1.4.3.2,h2,Tessera 16,heading,tessera-16,,Tessera 16 heading,qwen2.5:7b,False
+1.4.3.3,div,4.8 (94 reviews),rating_review,tessera-16,Customer rating and reviews,Tessera 16 reviews,qwen2.5:7b,False
+1.4.3.3.0,span,★★★★★,rating_review,tessera-16,Customer rating and reviews,Tessera 16 rating stars,qwen2.5:7b,False
+1.4.3.4,div,619 000,price,tessera-16,Price,Price of the Tessera 16 laptop,qwen2.5:7b,False
+1.4.3.4.0,small,AMD,spec_data,tessera-16,"Performance (processor, memory)",Processor and memory of the Tessera 16 laptop,qwen2.5:7b,False
+1.4.3.5.0,li,"10-core processor, 32 GB memory",spec_data,tessera-16,"Performance (processor, memory)",Processor and memory of the Tessera 16 laptop,qwen2.5:7b,False
+1.4.3.5.1,li,1 TB storage,spec_data,tessera-16,Price,Storage of the Tessera 16 laptop,qwen2.5:7b,False
+1.4.3.5.2,li,Battery up to 12 hours,spec_data,tessera-16,Battery life,Battery life of the Tessera 16 laptop,qwen2.5:7b,False
+1.4.3.5.3,li,"16″ screen, 1.7 kg",spec_data,tessera-16,Screen size,Screen size and weight of the Tessera 16 laptop,qwen2.5:7b,False
+1.4.3.6,button,Choose this laptop,button_cta,tessera-16,,Choose this laptop button for the Tessera 16 laptop,qwen2.5:7b,False
+1.4.3.7,div,Free delivery · 3-year warranty,fine_print,tessera-16,,Free delivery and warranty information for the Tessera 16 laptop,qwen2.5:7b,False
+1.5.0,h3,Compare all specifications,heading,,,Heading for the specifications comparison section,qwen2.5:7b,False
+1.5.1.0.0.0,th,Specification,heading,,,Specification column header,qwen2.5:7b,False
+1.5.1.0.0.1,th,Aster 14,heading,,,Aster 14 laptop column header,qwen2.5:7b,False
+1.5.1.0.0.2,th,Lumen Air 13,heading,,,Lumen Air 13 laptop column header,qwen2.5:7b,False
+1.5.1.0.0.3,th,Corvo Pro 15,heading,,,Corvo Pro 15 laptop column header,qwen2.5:7b,False
+1.5.1.0.0.4,th,Tessera 16,heading,,,Tessera 16 laptop column header,qwen2.5:7b,False
+1.5.1.0.1.0,td,Price (AMD),heading,,Price,Price column header,qwen2.5:7b,False
+1.5.1.0.1.1,td,349 000,spec_data,tessera-16,Price,Price of the Aster 14 laptop,qwen2.5:7b,False
+1.5.1.0.1.2,td,459 000,spec_data,lumen-air-13,Price,Price of the Lumen Air 13 laptop,qwen2.5:7b,False
+1.5.1.0.1.3,td,529 000,spec_data,corvo-pro-15,Price,Price of the Corvo Pro 15 laptop,qwen2.5:7b,False
+1.5.1.0.1.4,td,619 000,spec_data,tessera-16,Price,Price of the Tessera 16 laptop,qwen2.5:7b,False
+1.5.1.0.2.0,td,Processor,spec_data,,"Performance (processor, memory)",Processor specification,qwen2.5:7b,False
+1.5.1.0.2.1,td,6 cores,spec_data,,"Performance (processor, memory)",Processor cores,qwen2.5:7b,False
+1.5.1.0.2.2,td,8 cores,spec_data,,"Performance (processor, memory)",Processor cores,qwen2.5:7b,False
+1.5.1.0.2.3,td,12 cores,spec_data,,"Performance (processor, memory)",Processor cores,qwen2.5:7b,False
+1.5.1.0.2.4,td,10 cores,spec_data,,"Performance (processor, memory)",Processor cores,qwen2.5:7b,False
+1.5.1.0.3.0,td,Memory,spec_data,,"Performance (processor, memory)",Memory,qwen2.5:7b,False
+1.5.1.0.3.1,td,16 GB,spec_data,,"Performance (processor, memory)",Memory,qwen2.5:7b,False
+1.5.1.0.3.2,td,16 GB,spec_data,,"Performance (processor, memory)",Memory,qwen2.5:7b,False
+1.5.1.0.3.3,td,32 GB,spec_data,,"Performance (processor, memory)",Memory,qwen2.5:7b,False
+1.5.1.0.3.4,td,32 GB,spec_data,,"Performance (processor, memory)",Memory,qwen2.5:7b,False
+1.5.1.0.4.0,td,Storage,spec_data,,Screen size,Storage,qwen2.5:7b,False
+1.5.1.0.4.1,td,512 GB,spec_data,,Screen size,Storage,qwen2.5:7b,False
+1.5.1.0.4.2,td,512 GB,spec_data,,Screen size,Storage,qwen2.5:7b,False
+1.5.1.0.4.3,td,1 TB,spec_data,,Screen size,Storage,qwen2.5:7b,False
+1.5.1.0.4.4,td,1 TB,spec_data,,Screen size,Storage,qwen2.5:7b,False
+1.5.1.0.5.0,td,Battery life,spec_data,,Battery life,Battery life,qwen2.5:7b,False
+1.5.1.0.5.1,td,9 h,spec_data,,Battery life,Battery life,qwen2.5:7b,False
+1.5.1.0.5.2,td,15 h,spec_data,,Battery life,Battery life,qwen2.5:7b,False
+1.5.1.0.5.3,td,7 h,spec_data,,Battery life,Battery life,qwen2.5:7b,False
+1.5.1.0.5.4,td,12 h,spec_data,,Battery life,Battery life,qwen2.5:7b,False
+1.5.1.0.6.0,td,Weight,spec_data,,Weight,Weight,qwen2.5:7b,False
+1.5.1.0.6.1,td,1.6 kg,spec_data,,Weight,Weight of Aster 14 laptop,qwen2.5:7b,False
+1.5.1.0.6.2,td,1.1 kg,spec_data,,Weight,Weight of Lumen Air 13 laptop,qwen2.5:7b,False
+1.5.1.0.6.3,td,1.9 kg,spec_data,,Weight,Weight of Corvo Pro 15 laptop,qwen2.5:7b,False
+1.5.1.0.6.4,td,1.7 kg,spec_data,,Weight,Weight of Tessera 16 laptop,qwen2.5:7b,False
+1.5.1.0.7.0,td,Screen,spec_data,,Screen size,Screen size label,qwen2.5:7b,False
+1.5.1.0.7.1,td,14″,spec_data,aster-14,Screen size,Screen size of Aster 14 laptop,qwen2.5:7b,False
+1.5.1.0.7.2,td,13.3″,spec_data,lumen-air-13,Screen size,Screen size of Lumen Air 13 laptop,qwen2.5:7b,False
+1.5.1.0.7.3,td,15.6″,spec_data,corvo-pro-15,Screen size,Screen size of Corvo Pro 15 laptop,qwen2.5:7b,False
+1.5.1.0.7.4,td,16″,spec_data,tessera-16,Screen size,Screen size of Tessera 16 laptop,qwen2.5:7b,False
+1.5.1.0.8.0,td,Warranty,spec_data,,Warranty,Warranty label,qwen2.5:7b,False
+1.5.1.0.8.1,td,1 year,spec_data,aster-14,Warranty,Warranty of Aster 14 laptop,qwen2.5:7b,False
+1.5.1.0.8.2,td,2 years,spec_data,lumen-air-13,Warranty,Warranty of Lumen Air 13 laptop,qwen2.5:7b,False
+1.5.1.0.8.3,td,2 years,spec_data,corvo-pro-15,Warranty,Warranty of Corvo Pro 15 laptop,qwen2.5:7b,False
+1.5.1.0.8.4,td,3 years,spec_data,tessera-16,Warranty,Warranty of Tessera 16 laptop,qwen2.5:7b,False
+1.6.0.0,h3,What customers say,rating_review,,Customer rating and reviews,Customer reviews section heading,qwen2.5:7b,False
+1.6.0.1.0.0.0,span,★★★★★,rating_review,,Customer rating and reviews,Customer rating,qwen2.5:7b,False
+1.6.0.1.0.1,p,“The Lumen Air lasts a full day of lectures and weighs almost nothing in my bag.,rating_review,,Customer rating and reviews,Review text of Lumen Air 13 laptop,qwen2.5:7b,False
+1.6.0.1.0.2,div,"Ani, student · Lumen Air 13",rating_review,,Customer rating and reviews,Review author of Lumen Air 13 laptop,qwen2.5:7b,False
+1.6.0.1.1.0.0,span,★★★★☆,rating_review,,Customer rating and reviews,Rating of Corvo Pro 15 laptop review,qwen2.5:7b,False
+1.6.0.1.1.1,p,"“Corvo Pro handles video editing easily, but the battery needs a charger by the ",rating_review,,Customer rating and reviews,Review text of Corvo Pro 15 laptop,qwen2.5:7b,False
+1.6.0.1.1.2,div,"David, designer · Corvo Pro 15",body_text,,,Review by David,qwen2.5:7b,False
+1.6.0.1.2.0.0,span,★★★★☆,rating_review,,Customer rating and reviews,Customer rating,qwen2.5:7b,False
+1.6.0.1.2.1,p,"“Aster 14 is good value. The screen could be brighter, but for notes and coding ",rating_review,,,Review text of Corvo Pro 15,qwen2.5:7b,False
+1.6.0.1.2.2,div,"Mariam, engineering student · Aster 14",body_text,,,Review by Mariam,qwen2.5:7b,False
+1.6.1.0,div,One year of accidental damage cover for 19 000 AMD.,ad_promo,,,Accidental damage cover,qwen2.5:7b,False
+1.6.1.0.0,div,Sponsored,ad_promo,,,Advertisement,qwen2.5:7b,False
+1.6.1.0.1,strong,Protect your laptop,ad_promo,,,Ad title,qwen2.5:7b,False
+1.6.1.0.3,button,Add cover,button_cta,,,Add cover button,qwen2.5:7b,False
+1.6.1.1.0,strong,Student discount,ad_promo,,,Student discount,qwen2.5:7b,False
+1.6.1.1.1,p,Verify with your university email and save an extra 5%.,form_input,,,Email input field,qwen2.5:7b,False
+1.6.1.1.2,input,name@university.am,button_cta,,,Verify button,qwen2.5:7b,False
+1.6.1.1.3,button,Verify,button_cta,,,Verify button,qwen2.5:7b,False
+1.7.0,h3,Questions,heading,,,Questions heading,qwen2.5:7b,False
+1.7.1.0,summary,Can I return a laptop?,form_input,,,Return policy question,qwen2.5:7b,False
+1.7.1.1,p,"Yes, within 14 days if it is undamaged and in its original box.",body_text,,,Return policy answer,qwen2.5:7b,False
+1.7.2.0,summary,Do you offer payment in instalments?,form_input,,,Installment payment question,qwen2.5:7b,False
+1.7.2.1,p,"Yes, 6 or 12 monthly payments with partner banks, subject to approval.",body_text,,,Installment payment answer,qwen2.5:7b,False
+1.7.3.0,summary,How long does delivery take?,form_input,,,Delivery time question,qwen2.5:7b,False
+1.7.3.1,p,"1–2 working days in Yerevan, 3–5 days in other regions.",body_text,,,Delivery time answer,qwen2.5:7b,False
+2.0.0.0,a,Terms of sale,fine_print,,,Terms of sale link,qwen2.5:7b,False
+2.0.0.1,a,Privacy,fine_print,,,Privacy link,qwen2.5:7b,False
+2.0.0.2,a,Warranty conditions,fine_print,,,Warranty conditions link,qwen2.5:7b,False
+2.0.0.3,a,Contact,fine_print,,,Contact link,qwen2.5:7b,False
+2.0.1,div,Halden Electronics is a fictional shop created for a research study. Prices and ,fine_print,,,Disclaimer text,qwen2.5:7b,False

@@ -1,0 +1,13 @@
+{
+  "title": "Laptop comparison (demo shop, fictional)",
+  "free_view_s": 60,
+  "free_view_instruction": "A web page will open. Look at it as you normally would; you may scroll. Please do not click. It closes by itself after one minute.",
+  "goal_instruction": "Imagine you need a new laptop for your studies. Use the page as you like (scroll, read, compare) and choose the laptop you would buy. When you have decided, click <b>Choose this laptop</b> under it.",
+  "goal_max_s": 240,
+  "choice_selector": "[data-choice]",
+  "questionnaire": {
+    "question": "How important was each of these for your choice?",
+    "scale": ["1 = not important", "5 = very important"],
+    "items": ["Price", "Battery life", "Weight", "Performance (processor, memory)", "Screen size", "Customer rating and reviews", "Warranty"]
+  }
+}

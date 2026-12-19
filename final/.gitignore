@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+models/*.pkl
+models/l2cs_download/
+third_party/
