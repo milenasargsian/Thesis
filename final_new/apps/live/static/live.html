@@ -215,7 +215,7 @@ async function calibrate() {
     const res = await new Promise(r => { onCalibResult = r; send({ type: "calib_fit" }); });
     onCalibResult = null;
     if (res.state === "calibrated") {
-      const acc = res.acc_deg !== undefined ? `<p style="font-size:20px"><b>${res.acc_deg.toFixed(1)}°</b> average error on ${res.n_dots} check dots
+      const acc = res.acc_deg !== undefined ? `<p style="font-size:20px"><b>${res.acc_deg.toFixed(1)}°</b> average error on ${res.n_check} check dots
         (about ${res.acc_cm.toFixed(1)} cm on the screen).</p><p class="muted">${res.frames_per_dot} camera frames per calibration dot.
         Fewer than 8 means the camera or model is slow: close other programs.</p>` : "";
       const k = await info("Calibration done", acc + "<p>Now use the web app as you normally would: read, scroll, follow links.</p>",

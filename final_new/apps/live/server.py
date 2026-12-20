@@ -210,10 +210,11 @@ async def handle_calibration(msg: dict, ws: WebSocket):
         res = await asyncio.to_thread(pool.fit, {"calib", "head"}, True)
         if res["ok"]:
             ev = pool.evaluate({"check"})                        # held-out accuracy: check dots were not fitted
-            res.update({k: v for k, v in ev.items() if k != "ok"})
+            res.update({"acc_deg": ev.get("acc_deg"), "acc_cm": ev.get("acc_cm"), "n_check": ev.get("n_dots")})
+            res = {k: v for k, v in res.items() if v is not None}
             if ev.get("ok"):
                 await asyncio.to_thread(pool.fit, {"calib", "head", "check"}, True)   # then use all dots
-            summary = (f"{res['acc_deg']:.1f}° (about {res['acc_cm']:.1f} cm) on {res['n_dots']} check dots"
+            summary = (f"{res['acc_deg']:.1f}° (about {res['acc_cm']:.1f} cm) on {res['n_check']} check dots"
                        if "acc_deg" in res else f"fitted on {res['n_dots']} dots")
             state["calibration"] = engine.calib_info = {"state": "calibrated", "summary": summary, **res}
         else:
