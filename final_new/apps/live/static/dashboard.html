@@ -63,6 +63,7 @@
   <span class="spacer"></span>
   <button id="b-png">Download heat map (PNG)</button>
   <button id="b-json">Download data (JSON)</button>
+  <button id="b-save" title="Heat map picture, seconds per element and gaze points of every page, into the session folder">Save page results</button>
   <button id="b-reset">Reset this page</button>
   <button id="b-reset-all">Reset all</button>
 </header>
@@ -311,6 +312,16 @@ $("tau").oninput = () => { labels(); dirty = true; };
 $("opacity").oninput = () => { labels(); dirty = true; };
 $("sigma").oninput = () => { sigmaTouched = true; labels(); for (const p of pages.values()) rebuild(p); };
 window.addEventListener("resize", () => { dirty = true; });
+$("b-save").onclick = async () => {
+  const b = $("b-save"), old = b.textContent;
+  b.disabled = true; b.textContent = "Saving…";
+  try {
+    const r = await (await fetch("/api/save_results", { method: "POST" })).json();
+    b.textContent = r.ok ? `Saved ${r.pages} pages` : "Nothing to save yet";
+    if (r.ok) b.title = `Saved in ${r.folder}`;
+  } catch (e) { b.textContent = "Save failed"; }
+  setTimeout(() => { b.textContent = old; b.disabled = false; }, 2500);
+};
 $("b-reset").onclick = () => { if (active) ws.send(JSON.stringify({ type: "reset", id: active })); };
 $("b-reset-all").onclick = () => ws.send(JSON.stringify({ type: "reset_all" }));
 $("b-json").onclick = async () => {

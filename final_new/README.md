@@ -164,7 +164,7 @@ UniGaze and ETH-XGaze from Hugging Face, the MediaPipe face model from Google.
 
 ### Step 4 — Check that everything works
 
-Run from the `gaze-thesis` folder. The first should print `7 passed`; the second uses your webcam for 20 frames.
+Run from the `gaze-thesis` folder. The first should print `12 passed` (8 checks of the maths and the session parser, 4 of the live demo); the second uses your webcam for 20 frames.
 
 ```bash
 python -m pytest -q tests
@@ -523,6 +523,38 @@ shows which large part of a page held attention, not which word or small button.
 
 Every session is saved to `data_live/<start time>/session.json` (all pages, their layouts and every
 usable gaze point with its duration) every 20 seconds and when the server stops.
+
+### Results per page
+
+The results of each page are kept in `data_live/<start time>/pages/`, written when the server stops,
+every 20 seconds while the gaze changes, and at once with **Save page results** on the dashboard. A page
+visited twice keeps one heat map that goes on growing.
+
+| File | What it holds |
+| --- | --- |
+| `summary.csv` | one row per page: name, address, seconds of gaze, samples, the element looked at longest |
+| `01_home.png`, `02_laptops.png`, ... | the whole page with its heat map, drawn as on the dashboard |
+| `..._page.jpg` | the page picture alone, so the map can be drawn again later |
+| `..._elements.csv` | seconds of gaze on each element, longest first; `seconds_inside` = inside the box |
+| `..._points.csv` | every usable gaze sample: page x and y in pixels, duration in seconds |
+
+The heat map uses the dashboard's settings (darkening speed 1 s, opacity 0.8, spot size = the accuracy on
+the check dots). Element times use the hit rule of Study 2: a sample inside nested boxes goes to the
+smallest one, a sample outside every box goes to the nearest element within 1.5 cm, the rest count as
+"(no element)". With 1.5 to 2.5 cm of error, element times are reliable for large elements (cards, table
+rows, banners), not for single words or small buttons.
+
+To draw the results of a saved session again, with other settings, or for sessions saved before this
+existed:
+
+```
+python tools/live_results.py data_live/20261220_224742
+python tools/live_results.py data_live/20261220_224742 --shoot
+python tools/live_results.py data_live/20261220_224742 --tau 2 --sigma-cm 1.0
+```
+
+`--shoot` photographs the pages that have no saved picture (older sessions), opening each page of the demo
+app at the width it had in the session; it needs Playwright, as `tools/snapshot_site.py`.
 
 ### Which model, and why
 

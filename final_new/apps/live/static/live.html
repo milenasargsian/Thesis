@@ -347,7 +347,10 @@ fr.onload = () => {
     const url = new URL(a.getAttribute("href"), win.location.href);
     if (url.origin !== location.origin) { e.preventDefault(); toast("Links to other websites are switched off in the demo"); return; }
     if (url.pathname === win.location.pathname && url.hash) return;            // a jump within the same page
-    pendingName = (a.innerText || a.getAttribute("aria-label") || a.title || "").trim().replace(/\s+/g, " ").slice(0, 40) || null;
+    // a card link holds a title and more text ("Phones" + "4 models from ..."): name the tab after the title
+    const head = a.querySelector("h1, h2, h3, h4, h5, strong, b");
+    const text = (head && head.innerText.trim()) || (a.innerText || "").trim().split("\n")[0] || a.getAttribute("aria-label") || a.title || "";
+    pendingName = text.trim().replace(/\s+/g, " ").slice(0, 40) || null;
   }, true);
   doc.addEventListener("submit", e => { e.preventDefault(); toast("Forms are switched off in the demo"); }, true);
   doc.addEventListener("toggle", resendLater, true);
