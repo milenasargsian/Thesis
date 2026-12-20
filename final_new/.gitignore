@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+models/*.pkl
+models/l2cs_download/
+third_party/
+
+# data/
+# data_synthetic/
+# results/
+# results_synthetic/
+# models/*.pkl
+# data_live/

@@ -1,0 +1,9 @@
+# Enough to re-run the analysis (steps 2, 3 and 5) on recorded sessions whose model outputs
+# (data/<session>/features/) are already there. No gaze models, no webcam, any Python 3.10-3.12.
+numpy==1.26.4
+pandas
+scipy
+scikit-learn
+matplotlib
+pytest
+openpyxl

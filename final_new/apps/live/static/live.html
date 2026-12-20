@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live gaze: participant</title>
+<style>
+  :root { --bg: #303236; --panel: #3a3d42; --line: #50545b; --text: #eceef1; --muted: #a7acb4;
+          --dot: #f4f4f4; --bad: #ff6b5e; --brand: #2b6cf6; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+  .screen { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; z-index: 20; background: var(--bg); }
+  .hidden { display: none !important; }
+  .card { width: min(620px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; }
+  h2 { margin: 0 0 6px; font-size: 22px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 4px; }
+  input, select { width: 100%; font: inherit; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .check { display: flex; gap: 8px; align-items: center; margin-top: 14px; color: var(--muted); font-size: 13px; }
+  .check input { width: auto; }
+  button { margin-top: 18px; font: inherit; font-weight: 600; padding: 10px 18px; border: 0; border-radius: 9px; background: var(--brand); color: #fff; cursor: pointer; }
+  kbd { background: #24262a; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 13px; }
+  #dot { position: fixed; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
+         background: var(--dot); display: grid; place-items: center; z-index: 30; }
+  #dot::before { content: ""; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #000; }
+  #dot.letter::before { display: none; }
+  #dot span { color: #000; font: 700 11px/1 ui-monospace, monospace; }
+  #dot.wrong { background: var(--bad); }
+  #dot.hold { transform: scale(.3); transition: transform 1s linear; }   /* keep looking while it shrinks */
+  #progress { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); color: var(--muted); font-size: 12px; z-index: 30; }
+  #app { position: fixed; inset: 0; width: 100vw; height: 100vh; border: 0; background: #fff; z-index: 10; }
+  #app.veiled, #side.veiled { visibility: hidden; }   /* hidden but laid out, so its pages keep their real size */
+  #app.split { width: var(--appw, 62vw); }             /* side by side: web app on the left ... */
+  #side { position: fixed; top: 0; right: 0; height: 100vh; width: calc(100vw - var(--appw, 62vw)); border: 0;
+          border-left: 2px solid #c9ced6; background: #f3f4f6; z-index: 10; }   /* ... its heat map on the right */
+  #paused { position: fixed; inset: 0; z-index: 35; background: rgba(20, 22, 26, .82); display: grid; place-items: center;
+            color: #fff; cursor: pointer; text-align: center; padding: 24px; }
+  #cursor { position: fixed; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; z-index: 15; pointer-events: none;
+            border: 3px solid rgba(43, 108, 246, .85); background: rgba(43, 108, 246, .15); transition: left .05s linear, top .05s linear; }
+  #toast { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 40; background: rgba(20, 22, 26, .9); color: #fff;
+           padding: 8px 14px; border-radius: 9px; font-size: 13px; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<div class="screen" id="s-setup"><div class="card">
+  <h2>Live gaze demo</h2>
+  <p class="muted">The webcam estimates where you look while you use a web app. A short calibration comes first:
+    look at each dot, and when a letter appears in it, press that letter on the keyboard.</p>
+  <div class="row">
+    <div><label>Screen diagonal (inches)</label><input id="diag" type="number" step="0.1" value="15.6"></div>
+    <div><label>Screen width (cm)</label><input id="wcm" type="number" step="0.1"></div>
+    <div><label>Screen height (cm)</label><input id="hcm" type="number" step="0.1"></div>
+  </div>
+  <div class="row">
+    <div><label>Eyes to screen (cm)</label><input id="dist" type="number" value="60"></div>
+    <div><label>Camera above screen edge (cm)</label><input id="camabove" type="number" step="0.1" value="1.1"></div>
+    <div><label>Web app</label><select id="app-select"></select></div>
+  </div>
+  <div class="row" style="grid-template-columns: 2fr 1fr">
+    <div><label>Layout</label><select id="layout">
+      <option value="split">Web app and its heat map side by side (one screen)</option>
+      <option value="full">Web app full screen (heat map on a second screen: /dashboard)</option></select></div>
+    <div><label>Web app width (side by side)</label><select id="appw">
+      <option value="55">55% of the screen</option><option value="62" selected>62% of the screen</option><option value="70">70% of the screen</option></select></div>
+  </div>
+  <label class="check"><input type="checkbox" id="head-round"> Extra round of 9 dots after moving the head a little (experimental)</label>
+  <label class="check"><input type="checkbox" id="show-cursor"> Show my gaze point on the page (it tends to pull the eyes, so it is off by default)</label>
+  <button id="go">Start (full screen)</button>
+  <p class="muted" style="margin-top:14px">During the demo: <kbd>F2</kbd> recalibrate · <kbd>F3</kbd> quick recheck (5 dots: shows the current
+    accuracy, then adds them to the calibration) · <kbd>F4</kbd> show or hide the gaze point. Keep the browser zoom at 100%.</p>
+</div></div>
+
+<div class="screen hidden" id="s-info"><div class="card"><h2 id="info-title"></h2><div id="info-body"></div>
+  <p class="muted" id="info-keys">Press <kbd>Space</kbd> to continue.</p></div></div>
+
+<div id="dot" class="hidden"><span></span></div>
+<div id="progress"></div>
+<iframe id="app" class="veiled" title="web app"></iframe>
+<iframe id="side" class="veiled hidden" title="heat map"></iframe>
+<div id="paused" class="hidden"><div><h2>Gaze paused: full screen was left</h2>
+  <p>The gaze is mapped to the screen, so it only fits the page in full screen at 100% zoom.<br>Click here (or press F11) to go back.</p></div></div>
+<div id="cursor" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+
+<script src="/webtask.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const LETTERS = "EFHKLNTXZ", LETTER_AFTER_MS = 900, TIMEOUT_MS = 4000, GAP_MS = 250;
+// 15 calibration dots (5 x 3), 5 check dots between them (never fitted before the accuracy is measured).
+// Offline test on the 11 study participants (tools/live_protocol_test.py): 17 instead of 9 calibration dots
+// lowered the error by about 0.3 deg, and a full fixation instead of 0.3 s per dot by about 2 deg.
+const CALIB = [0.1, 0.5, 0.9].flatMap(v => [0.06, 0.28, 0.5, 0.72, 0.94].map(u => [u, v]));
+const CHECK = [[0.17, 0.3], [0.83, 0.3], [0.5, 0.3], [0.39, 0.7], [0.61, 0.7]];
+const HEAD = [0.1, 0.5, 0.9].flatMap(v => [0.1, 0.5, 0.9].map(u => [u, v]));
+const RECHECK = [[0.2, 0.2], [0.8, 0.2], [0.5, 0.5], [0.2, 0.8], [0.8, 0.8]];
+const HOLD_MS = 1000;      // after the right letter the dot shrinks for 1 s: the frames of that second are used too
+const SCROLL_GUARD_MS = 150;            // as in the offline analysis: content moving -> sample not used
+const SNAPSHOT_SCALE = 0.5;
+
+// ---------------------------------------------------------------- connection
+let ws, onCalibResult = null;
+function connect() {
+  ws = new WebSocket(`ws://${location.host}/ws/participant`);
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.type === "gaze") onGaze(m);
+    else if (m.type === "calib_result" && onCalibResult) onCalibResult(m);
+    else if (m.type === "recheck_result" && onRecheckResult) onRecheckResult(m);
+  };
+  ws.onclose = () => setTimeout(connect, 1000);
+}
+connect();
+const send = m => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
+function toast(text, ms = 2500) { const t = $("toast"); t.textContent = text; t.classList.remove("hidden"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.add("hidden"), ms); }
+
+// ---------------------------------------------------------------- setup
+function fillSize() {
+  const d = +$("diag").value * 2.54, r = screen.width / screen.height;
+  $("wcm").value = (d * r / Math.hypot(r, 1)).toFixed(1);
+  $("hcm").value = (d / Math.hypot(r, 1)).toFixed(1);
+}
+$("diag").oninput = fillSize; fillSize();
+fetch("/api/apps").then(r => r.json()).then(list => {
+  for (const a of list) $("app-select").add(new Option(a.title, a.app));
+  const def = list.find(a => a.live_default);
+  if (def) $("app-select").value = def.app;
+});
+
+// ---------------------------------------------------------------- calibration dots (same task as the study)
+function showScreen(id) { for (const s of document.querySelectorAll(".screen")) s.classList.toggle("hidden", s.id !== id); }
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+
+async function runDot(id, phase, fx, fy) {
+  while (!isFull()) await sleep(200);           // dot positions are screen positions only in full screen
+  const el = $("dot"), x = fx * innerWidth, y = fy * innerHeight;
+  el.className = ""; el.querySelector("span").textContent = "";
+  el.style.left = x + "px"; el.style.top = y + "px";
+  send({ type: "dot_on", dot: id, phase, u: fx, v: fy, x_px: x, y_px: y, vw: innerWidth, vh: innerHeight });
+  await sleep(LETTER_AFTER_MS);
+  const letter = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+  el.classList.add("letter"); el.querySelector("span").textContent = letter;
+  const targets = [document, doc].filter(Boolean);       // the web app may have the keyboard focus
+  const valid = await new Promise(resolve => {
+    const stop = () => targets.forEach(t => t.removeEventListener("keydown", onKey, true));
+    const timer = setTimeout(() => { stop(); resolve(false); }, TIMEOUT_MS);
+    function onKey(e) {
+      if (e.key.length !== 1) return;
+      e.preventDefault();
+      const correct = e.key.toUpperCase() === letter;
+      send({ type: "key", dot: id, correct });
+      if (correct) { clearTimeout(timer); stop(); resolve(true); }
+      else { el.classList.add("wrong"); setTimeout(() => el.classList.remove("wrong"), 200); }
+    }
+    targets.forEach(t => t.addEventListener("keydown", onKey, true));
+  });
+  if (valid) { el.querySelector("span").textContent = ""; el.classList.add("hold"); await sleep(HOLD_MS); }
+  send({ type: "dot_off", dot: id, valid });
+  el.classList.add("hidden");
+  await sleep(GAP_MS);
+  return valid;
+}
+
+async function runDots(points, phase, label) {
+  const queue = shuffle(points.map((p, i) => ({ id: `${phase}_${i}`, p, retry: false })));
+  let n = 0;
+  while (queue.length) {
+    const d = queue.shift();
+    $("progress").textContent = `${label} · ${++n}`;
+    const ok = await runDot(d.retry ? d.id + "r" : d.id, phase, d.p[0], d.p[1]);
+    if (!ok && !d.retry) queue.push({ ...d, retry: true });
+  }
+  $("progress").textContent = "";
+}
+
+function waitKey(codes) {                       // listens on this page and inside the web app (it may have the focus)
+  return new Promise(r => {
+    const targets = [document, doc].filter(Boolean);
+    const f = e => {
+      if (!codes.includes(e.code)) return;
+      e.preventDefault();
+      for (const t of targets) t.removeEventListener("keydown", f, true);
+      r(e.code);
+    };
+    for (const t of targets) t.addEventListener("keydown", f, true);
+  });
+}
+async function info(title, html, keys = "Press <kbd>Space</kbd> to continue.", codes = ["Space"]) {
+  $("info-title").textContent = title; $("info-body").innerHTML = html; $("info-keys").innerHTML = keys;
+  showScreen("s-info");
+  const k = await waitKey(codes);
+  showScreen(null); await sleep(300);
+  return k;
+}
+
+let phase = "setup";
+async function calibrate() {
+  phase = "calibration";
+  $("app").classList.add("veiled"); $("side").classList.add("veiled"); $("cursor").classList.add("hidden");
+  document.body.style.cursor = "none";
+  window.focus();
+  while (true) {
+    await info("Calibration", "<p>Sit as you will sit during the demo. Look at each dot; when a letter appears inside it, press that letter, " +
+      "then keep looking at the dot while it shrinks. 15 dots fit the calibration, then 5 more check how accurate it is.</p>");
+    send({ type: "calib_start" });
+    await runDots(CALIB, "calib", "Calibration");
+    if ($("head-round").checked) {
+      await info("Move your head a little", "<p>Lean a little to one side, or a little closer or further, as people do while browsing. " +
+        "Then do 9 more dots from there.</p>");
+      await runDots(HEAD, "head", "Head round");
+    }
+    await runDots(CHECK, "check", "Check");
+    const res = await new Promise(r => { onCalibResult = r; send({ type: "calib_fit" }); });
+    onCalibResult = null;
+    if (res.state === "calibrated") {
+      const acc = res.acc_deg !== undefined ? `<p style="font-size:20px"><b>${res.acc_deg.toFixed(1)}°</b> average error on ${res.n_dots} check dots
+        (about ${res.acc_cm.toFixed(1)} cm on the screen).</p><p class="muted">${res.frames_per_dot} camera frames per calibration dot.
+        Fewer than 8 means the camera or model is slow: close other programs.</p>` : "";
+      const k = await info("Calibration done", acc + "<p>Now use the web app as you normally would: read, scroll, follow links.</p>",
+        "<kbd>Space</kbd> start the web app · <kbd>R</kbd> calibrate again", ["Space", "KeyR"]);
+      if (k === "Space") break;
+    } else {
+      await info("Calibration failed", `<p>${res.summary || "No usable data."}</p><p>Check that your face is lit from the front and fully in view.</p>`,
+        "Press <kbd>Space</kbd> to try again.");
+    }
+  }
+  document.body.style.cursor = "default";
+  phase = "app";
+  if (!fr.src) fr.src = `/webapps/${$("app-select").value}/index.html`;     // first time: open the app's home page
+  $("app").classList.remove("veiled");
+  if (layout === "split") $("side").classList.remove("veiled");
+  if (showCursor) $("cursor").classList.remove("hidden");
+}
+
+// ---------------------------------------------------------------- full screen
+// Gaze is estimated in screen pixels. Only in full screen (at 100% zoom) is a screen pixel the same as a
+// pixel of this page, so outside full screen every point would land in the wrong place: pause instead.
+function isFull() { return Math.abs(innerWidth - screen.width) <= 2 && Math.abs(innerHeight - screen.height) <= 2; }
+function checkFull() { $("paused").classList.toggle("hidden", isFull() || phase === "setup"); }
+window.addEventListener("resize", checkFull);
+document.addEventListener("fullscreenchange", checkFull);
+$("paused").onclick = () => document.documentElement.requestFullscreen().catch(() => {});
+
+// ---------------------------------------------------------------- quick recheck (F3)
+// 5 new dots. They first measure the current accuracy (they were not fitted, so a drift shows up), then
+// they are added to the calibration, which is refitted on all its dots. In the offline test on the study
+// data a one-point shift made the error larger; refitting with new points was the only correction that
+// did not (see README, "Drift").
+let nRecheck = 0, onRecheckResult = null;
+async function recheck() {
+  if (phase !== "app") return;
+  phase = "recheck";
+  $("cursor").classList.add("hidden");
+  document.body.style.cursor = "none";
+  nRecheck += 1;
+  toast("Quick recheck: look at each dot and press its letter", 2500);
+  await sleep(1200);
+  send({ type: "recheck_start" });
+  await runDots(RECHECK, `recheck${nRecheck}`, "Recheck");
+  const res = await new Promise(r => { onRecheckResult = r; send({ type: "recheck_fit", phase: `recheck${nRecheck}` }); });
+  onRecheckResult = null;
+  document.body.style.cursor = "default";
+  toast(res.ok ? `Before the recheck: ${res.acc_deg.toFixed(1)}° (${res.acc_cm.toFixed(1)} cm) on the new dots. ` +
+                 `Calibration now uses ${res.n_dots} dots.` : `Recheck failed: ${res.reason || "no usable frames"}. Press F2 to recalibrate.`, 5000);
+  if (showCursor) $("cursor").classList.remove("hidden");
+  phase = "app";
+}
+
+// ---------------------------------------------------------------- the web app and its pages
+const fr = $("app");
+let doc = null, win = null, page = null, lastScroll = 0, pendingName = null, prevT = null, showCursor = false, layout = "split";
+
+function defaultName(d, path) {
+  const t = (d.title || "").split(/[:|\u2013\u2014-]/).map(s => s.trim()).filter(Boolean);
+  if (t.length > 1) return t[t.length - 1];
+  const base = path.split("/").pop().replace(/\.html?$/, "");
+  return !base || base === "index" ? "Home page" : base.replace(/[-_]/g, " ");
+}
+
+function isFixed(el) {
+  for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+    const p = win.getComputedStyle(e).position;
+    if (p === "fixed" || p === "sticky") return true;
+  }
+  return false;
+}
+
+function describePage() {
+  const inv = WebTask.inventory(doc);
+  return {
+    id: win.location.pathname, url: win.location.pathname,
+    page_w: inv.page_w, page_h: inv.page_h, vw: inv.vw, vh: inv.vh,
+    elements: inv.elements.map(e => ({ x: e.page_box[0], y: e.page_box[1], w: e.page_box[2], h: e.page_box[3],
+                                       tag: e.tag, text: e.text.slice(0, 60), fixed: e.fixed, font: e.font_px })),
+  };
+}
+
+function sendView() { if (page) send({ type: "view", id: page.id, sx: win.scrollX, sy: win.scrollY, vw: win.innerWidth, vh: win.innerHeight }); }
+
+function pageHtml2canvas() {
+  // html2canvas runs inside the app's own frame, so relative stylesheet and image URLs resolve against the app's page
+  return new Promise((resolve, reject) => {
+    if (win.html2canvas) return resolve(win.html2canvas);
+    const s = doc.createElement("script");
+    s.src = "/static/vendor/html2canvas.min.js";
+    s.onload = () => resolve(win.html2canvas);
+    s.onerror = reject;
+    doc.head.appendChild(s);
+  });
+}
+
+async function snapshot() {
+  if (!page) return;
+  const id = page.id;
+  try {
+    const h2c = await pageHtml2canvas();
+    // the page's own stylesheets, inlined into html2canvas's copy of the page (linked sheets are lost there
+    // when the page runs inside a frame)
+    let css = "";
+    for (const sh of doc.styleSheets) { try { css += [...sh.cssRules].map(r => r.cssText).join("\n"); } catch (e) {} }
+    const canvas = await h2c(doc.documentElement, {
+      scale: SNAPSHOT_SCALE, backgroundColor: "#ffffff", logging: false,
+      width: page.page_w, height: page.page_h, windowWidth: page.vw, windowHeight: page.vh, x: 0, y: 0, scrollX: 0, scrollY: 0,
+      onclone: cd => {
+        cd.querySelectorAll("link[rel=stylesheet], style").forEach(n => n.remove());
+        const st = cd.createElement("style"); st.textContent = css; cd.head.appendChild(st);
+      },
+    });
+    if (page && page.id === id) send({ type: "snapshot", id, scale: SNAPSHOT_SCALE, image: canvas.toDataURL("image/jpeg", 0.75) });
+  } catch (e) { console.warn("snapshot failed", e); }
+}
+
+let resendTimer = null;
+function resendLater() {                      // layout changed (an opened FAQ answer): new size and structure
+  clearTimeout(resendTimer);
+  resendTimer = setTimeout(() => { const d = describePage(); page = { ...page, ...d }; send({ type: "page", ...page }); snapshot(); }, 400);
+}
+
+fr.onload = () => {
+  doc = fr.contentDocument; win = fr.contentWindow;
+  if (!doc || win.location.href === "about:blank") return;
+  doc.addEventListener("click", e => {
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    const url = new URL(a.getAttribute("href"), win.location.href);
+    if (url.origin !== location.origin) { e.preventDefault(); toast("Links to other websites are switched off in the demo"); return; }
+    if (url.pathname === win.location.pathname && url.hash) return;            // a jump within the same page
+    pendingName = (a.innerText || a.getAttribute("aria-label") || a.title || "").trim().replace(/\s+/g, " ").slice(0, 40) || null;
+  }, true);
+  doc.addEventListener("submit", e => { e.preventDefault(); toast("Forms are switched off in the demo"); }, true);
+  doc.addEventListener("toggle", resendLater, true);
+  doc.addEventListener("keydown", onKeys);
+  win.addEventListener("scroll", () => { lastScroll = performance.now(); sendView(); }, { passive: true });
+  win.addEventListener("resize", resendLater);
+  const d = describePage();
+  page = { ...d, name: pendingName || defaultName(doc, d.url) };
+  pendingName = null; prevT = null;
+  send({ type: "page", ...page });
+  sendView();
+  setTimeout(snapshot, 500);
+};
+
+function onGaze(m) {
+  const c = $("cursor"), now = performance.now();
+  if (phase !== "app" || !page || !doc) return;
+  if (!m.valid) { c.style.opacity = 0.3; send({ type: "hit", id: page.id, status: "no_gaze" }); return; }
+  if (!isFull()) { send({ type: "hit", id: page.id, status: "paused" }); return; }
+  const sx = m.x, sy = m.y;                                                      // screen position
+  const r = fr.getBoundingClientRect(), gx = sx - r.left, gy = sy - r.top;       // position inside the web app
+  const vw = win.innerWidth, vh = win.innerHeight, mx = 0.05 * innerWidth, my = 0.05 * innerHeight;
+  const right = layout === "split" ? 0 : mx;                                     // the heat map panel starts right of the app
+  let status = "ok";
+  if (now - lastScroll < SCROLL_GUARD_MS) status = "scrolling";
+  else if (gx < -mx || gx > vw + right || gy < -my || gy > vh + my) status = "off_app";
+  let x = gx + win.scrollX, y = gy + win.scrollY;
+  if (status === "ok") {
+    const el = doc.elementFromPoint(Math.min(Math.max(gx, 0), vw - 1), Math.min(Math.max(gy, 0), vh - 1));
+    if (el && isFixed(el)) { x = gx; y = gy; }                                  // fixed header: same place at any scroll
+  }
+  const w = prevT === null ? 0.05 : Math.min(Math.max(m.t - prevT, 0), 0.2);    // weight = time this sample stands for
+  prevT = m.t;
+  send({ type: "hit", id: page.id, x, y, vx: gx, vy: gy, w, status });
+  c.style.opacity = 1; c.style.left = sx + "px"; c.style.top = sy + "px";
+}
+
+function onKeys(e) {
+  if (e.code === "F2") { e.preventDefault(); if (phase === "app") calibrate(); }
+  if (e.code === "F3") { e.preventDefault(); recheck(); }
+  if (e.code === "F4") { e.preventDefault(); showCursor = !showCursor; $("cursor").classList.toggle("hidden", !showCursor || phase !== "app"); }
+}
+document.addEventListener("keydown", onKeys);
+
+// ---------------------------------------------------------------- start
+$("go").onclick = async () => {
+  showCursor = $("show-cursor").checked; layout = $("layout").value;
+  if (layout === "split") {
+    document.documentElement.style.setProperty("--appw", $("appw").value + "vw");
+    fr.classList.add("split");
+    const side = $("side");
+    side.classList.remove("hidden");
+    side.src = "/dashboard?compact=1";
+  }
+  send({ type: "setup", w_cm: +$("wcm").value, h_cm: +$("hcm").value, w_px: screen.width, h_px: screen.height,
+         distance_cm: +$("dist").value, cam_above_cm: +$("camabove").value, app: $("app-select").value });
+  try { await document.documentElement.requestFullscreen(); } catch (e) {}
+  await sleep(600);
+  await calibrate();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page inventory</title>
+<style>
+  :root { --bg: #303236; --panel: #3a3d42; --line: #50545b; --text: #eceef1; --muted: #a7acb4; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+  .card { max-width: 640px; margin: 10vh auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; }
+  select, button { font: inherit; padding: 7px 10px; border-radius: 8px; }
+  button { border: 0; background: #2b6cf6; color: #fff; cursor: pointer; }
+  .muted { color: var(--muted); font-size: 13px; }
+  iframe { position: fixed; inset: 0; width: 100vw; height: 100vh; border: 0; background: #fff; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <h2 style="margin-top:0">Save a page's element list</h2>
+  <p class="muted">Do this once per web page, on the same laptop and screen used for the study. The page opens full screen
+    for a few seconds, its elements are listed, and the list is saved as <code>webapps/&lt;page&gt;/inventory.json</code>
+    for the LLM labelling step (<code>pipelines/04_label_page.py</code>).</p>
+  <p><select id="page"></select> <button id="go">Save element list</button></p>
+  <p id="msg"></p>
+</div>
+<iframe id="frame" hidden></iframe>
+<script src="/static/webtask.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+fetch("/api/webapps").then(r => r.json()).then(list => {
+  for (const p of list) $("page").add(new Option(`${p.page}${p.has_inventory ? " (saved before)" : ""}`, p.page));
+  if (!list.length) $("msg").textContent = "No pages found in webapps/.";
+});
+$("go").onclick = async () => {
+  const page = $("page").value;
+  try { await document.documentElement.requestFullscreen(); } catch (e) {}
+  await sleep(700);
+  const fr = $("frame");
+  fr.hidden = false;
+  await new Promise(r => { fr.onload = r; fr.src = `/webapps/${page}/index.html`; });
+  await sleep(800);
+  const doc = fr.contentDocument;
+  const inv = WebTask.inventory(doc);                     // the page as first shown
+  // elements that only appear when opened (FAQ answers, menus) still need labels: open them and add what is new
+  const seen = new Set(inv.elements.map(e => e.key));
+  const closed = [...doc.querySelectorAll("details:not([open])")];
+  closed.forEach(d => d.open = true);
+  await sleep(200);
+  for (const e of WebTask.inventory(doc).elements) if (!seen.has(e.key)) inv.elements.push({ ...e, hidden_initially: true });
+  closed.forEach(d => d.open = false);
+  inv.page = page; inv.screen = { w: screen.width, h: screen.height }; inv.saved = new Date().toISOString();
+  const r = await fetch(`/api/inventory/${page}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(inv) });
+  fr.hidden = true;
+  if (document.fullscreenElement) document.exitFullscreen();
+  const j = await r.json();
+  $("msg").textContent = r.ok ? `Saved ${j.elements} elements to ${j.saved}` : `Failed: ${JSON.stringify(j)}`;
+};
+</script>
+</body>
+</html>
