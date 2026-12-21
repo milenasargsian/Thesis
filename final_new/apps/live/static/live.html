@@ -288,11 +288,13 @@ function isFixed(el) {
 }
 
 function describePage() {
-  const inv = WebTask.inventory(doc);
+  const inv = WebTask.inventory(doc), sx = win.scrollX, sy = win.scrollY;
+  // a fixed or sticky element (a header) stays at the same place on the screen; its gaze points are stored at
+  // that screen place (see onGaze), so its box is stored there too, not at the scroll position of this moment
   return {
     id: win.location.pathname, url: win.location.pathname,
     page_w: inv.page_w, page_h: inv.page_h, vw: inv.vw, vh: inv.vh,
-    elements: inv.elements.map(e => ({ x: e.page_box[0], y: e.page_box[1], w: e.page_box[2], h: e.page_box[3],
+    elements: inv.elements.map(e => ({ x: e.page_box[0] - (e.fixed ? sx : 0), y: e.page_box[1] - (e.fixed ? sy : 0), w: e.page_box[2], h: e.page_box[3],
                                        tag: e.tag, text: e.text.slice(0, 60), fixed: e.fixed, font: e.font_px })),
   };
 }
@@ -335,7 +337,10 @@ async function snapshot() {
 let resendTimer = null;
 function resendLater() {                      // layout changed (an opened FAQ answer): new size and structure
   clearTimeout(resendTimer);
-  resendTimer = setTimeout(() => { const d = describePage(); page = { ...page, ...d }; send({ type: "page", ...page }); snapshot(); }, 400);
+  resendTimer = setTimeout(() => {
+    if (!isFull()) return;                    // outside full screen the layout is not the one gaze is mapped to; resize brings us back
+    const d = describePage(); page = { ...page, ...d }; send({ type: "page", ...page }); snapshot();
+  }, 400);
 }
 
 fr.onload = () => {

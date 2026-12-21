@@ -110,3 +110,17 @@ def test_page_results_are_written_per_page(tmp_path):
     assert els["specs"]["seconds"] == 0.1 and "(no element)" in els   # 580 is 130 px below the table: no element
     img = results.render(page, None, 60)
     assert img.shape == (600, 400, 3)
+
+
+def test_long_page_gets_relative_colours_and_parts(tmp_path):
+    from apps.live import results
+    page = {"name": "Long", "url": "/l.html", "page_w": 300, "page_h": 4000, "vh": 800, "elements": [],
+            "points": [[150, 3500, 0.1], [150, 300, 0.05]]}
+    out = results.export({"pages": {"/l": page}}, tmp_path)
+    parts = sorted(p.name for p in out.glob("01_long_part*.png"))
+    assert len(parts) == 3                                  # 4000 px in parts of 2 screens (1600 px)
+    row = (out / "summary.csv").read_text(encoding="utf-8").splitlines()[1]
+    assert ",relative,3," in row
+    pale = results.render(page, None, 40, relative=False)
+    dark = results.render(page, None, 40, relative=True)
+    assert dark[3500, 150].sum() < pale[3500, 150].sum()   # the most-viewed spot is darker in relative colours

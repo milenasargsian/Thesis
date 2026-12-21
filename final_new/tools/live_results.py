@@ -3,6 +3,7 @@
     python tools/live_results.py data_live/20261220_224742
     python tools/live_results.py data_live/20261220_224742 --shoot          # page pictures for sessions saved without them
     python tools/live_results.py data_live/20261220_224742 --tau 2 --sigma-cm 1.0
+    python tools/live_results.py data_live/20261220_224742 --colours relative       # most-viewed spot darkest, on every page
 
 Writes data_live/<session>/pages/ (see apps/live/results.py for the files). The live server does this
 itself while it runs; use this tool for sessions saved before it did, or to draw the maps again with
@@ -72,6 +73,8 @@ def main():
     ap.add_argument("--opacity", type=float, default=0.8)
     ap.add_argument("--sigma-cm", type=float, default=None, help="spot size; default = the calibration accuracy")
     ap.add_argument("--snap-cm", type=float, default=1.5, help="element hit radius around a box, as in Study 2")
+    ap.add_argument("--colours", default="auto", choices=["auto", "absolute", "relative"],
+                    help="auto: relative colours (most-viewed spot darkest) for pages longer than 3 screens")
     ap.add_argument("--shoot", action="store_true", help="photograph pages that have no saved picture")
     ap.add_argument("--channel", default="chrome", choices=["chrome", "msedge", "bundled"])
     a = ap.parse_args()
@@ -90,7 +93,7 @@ def main():
             print(f"[results] photographing {len(missing)} page(s) ...")
             backgrounds = shoot(state["pages"], missing, a.channel)
     out = results.export(state, folder, tau=a.tau, opacity=a.opacity, sigma_cm=a.sigma_cm, backgrounds=backgrounds,
-                         snap_cm=a.snap_cm)
+                         snap_cm=a.snap_cm, colours=a.colours)
     print(f"[results] {len(state['pages'])} pages written to {out}")
     print((out / "summary.csv").read_text(encoding="utf-8"))
 

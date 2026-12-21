@@ -86,6 +86,7 @@
       <label>Opacity <input type="range" id="opacity" min="0.2" max="1" step="0.05" value="0.8"><span id="opacity-v"></span></label>
       <div class="toggles">
         <label style="display:flex;gap:6px;margin:0"><input type="checkbox" id="follow" checked> follow the participant's view</label>
+        <label style="display:flex;gap:6px;margin:0"><input type="checkbox" id="relative"> colours relative to the page's most-viewed spot (long pages)</label>
         <label style="display:flex;gap:6px;margin:0"><input type="checkbox" id="autoswitch" checked> switch to the page they open</label>
       </div>
       <p style="color:var(--muted);font-size:12px;margin:8px 0 0">Each usable gaze sample adds its duration around the gaze point (a Gaussian spot).
@@ -142,12 +143,14 @@ class Heat {
       for (let x = Math.max(-r, -cx); x <= Math.min(r, this.W - 1 - cx); x++) this.d[row + cx + x] += w * this.k[krow + x];
     }
   }
-  image(tau, opacity) {                            // intensity = 1 - exp(-viewing time / tau): darkens as time accumulates
+  image(tau, opacity, relative) {                  // intensity = 1 - exp(-viewing time / tau): darkens as time accumulates
     if (!this.cv) { this.cv = document.createElement("canvas"); this.cv.width = this.W; this.cv.height = this.H; }
     const g = this.cv.getContext("2d"), im = g.createImageData(this.W, this.H), p = im.data;
+    let top = 0;                                   // relative colours: the page's most-viewed spot is the darkest
+    if (relative) for (let i = 0; i < this.d.length; i++) if (this.d[i] > top) top = this.d[i];
     for (let i = 0; i < this.d.length; i++) {
       const v = this.d[i]; if (v <= 0.002) { p[i * 4 + 3] = 0; continue; }
-      const I = 1 - Math.exp(-v / tau), k = Math.min(255, Math.round(I * 255)) * 3;
+      const I = relative ? v / top : 1 - Math.exp(-v / tau), k = Math.min(255, Math.round(I * 255)) * 3;
       p[i * 4] = LUT[k]; p[i * 4 + 1] = LUT[k + 1]; p[i * 4 + 2] = LUT[k + 2];
       p[i * 4 + 3] = Math.round(255 * opacity * Math.min(1, 0.12 + 0.88 * I));
     }
@@ -255,7 +258,7 @@ function render() {
   if (p.img) { g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.drawImage(p.img, 0, 0, W, H); g.fillStyle = "rgba(255,255,255,.25)"; g.fillRect(0, 0, W, H); }
   else drawWireframe(g, p, s);
   g.imageSmoothingEnabled = true;
-  g.drawImage(p.heat.image(+$("tau").value, +$("opacity").value), 0, 0, p.heat.W * CELL * s, p.heat.H * CELL * s);
+  g.drawImage(p.heat.image(+$("tau").value, +$("opacity").value, useRelative(p)), 0, 0, p.heat.W * CELL * s, p.heat.H * CELL * s);
   if (view && view.id === active) {                               // what the participant sees right now
     g.setLineDash([6, 4]); g.strokeStyle = "#2b6cf6"; g.lineWidth = 2;
     g.strokeRect(view.sx * s + 1, view.sy * s + 1, view.vw * s - 2, view.vh * s - 2); g.setLineDash([]);
@@ -309,6 +312,10 @@ function labels() {
 }
 labels();
 $("tau").oninput = () => { labels(); dirty = true; };
+$("relative").onchange = () => { dirty = true; };
+// relative colours when ticked; in the panel next to the web app (no controls) also for pages longer than 3 screens,
+// where viewing time is spread so thin that absolute colours stay pale
+const useRelative = p => $("relative").checked || (COMPACT && p.meta.page_h > 3 * (p.meta.vh || 864));
 $("opacity").oninput = () => { labels(); dirty = true; };
 $("sigma").oninput = () => { sigmaTouched = true; labels(); for (const p of pages.values()) rebuild(p); };
 window.addEventListener("resize", () => { dirty = true; });
@@ -334,7 +341,7 @@ $("b-png").onclick = () => {
   const g = c.getContext("2d");
   if (p.img) { g.drawImage(p.img, 0, 0, c.width, c.height); g.fillStyle = "rgba(255,255,255,.25)"; g.fillRect(0, 0, c.width, c.height); }
   else drawWireframe(g, p, s);
-  g.drawImage(p.heat.image(+$("tau").value, +$("opacity").value), 0, 0, p.heat.W * CELL * s, p.heat.H * CELL * s);
+  g.drawImage(p.heat.image(+$("tau").value, +$("opacity").value, useRelative(p)), 0, 0, p.heat.W * CELL * s, p.heat.H * CELL * s);
   download(c.toDataURL("image/png"), `heatmap_${p.meta.name.replace(/[^\w-]+/g, "_")}_${stamp()}.png`);
 };
 const stamp = () => new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");

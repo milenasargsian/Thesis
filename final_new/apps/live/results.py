@@ -8,10 +8,13 @@ tools/live_results.py for a saved session:
     pages/<nn>_<page>_page.jpg       the page picture alone (the snapshot taken in the browser), for re-drawing later
     pages/<nn>_<page>_elements.csv   seconds of gaze on each element of the page, longest first
     pages/<nn>_<page>_points.csv     every usable gaze sample: page x, y (px) and its duration (s)
+    pages/<nn>_<page>_part01.png ... a long page (more than 3 screens) also cut into parts of 2 screens, easier to view
 
 Heat map (same rule as the dashboard): each sample adds its duration to a Gaussian spot whose standard
 deviation is the accuracy measured on the check dots (0.6 to 3 cm; 1.5 cm before a calibration);
-colour = 1 - exp(-seconds / tau) on a yellow-orange-red ramp, tau = 1 s, opacity 0.8.
+colour = 1 - exp(-seconds / tau) on a yellow-orange-red ramp, tau = 1 s, opacity 0.8. On a long page the
+viewing time is spread so thin that these colours stay pale, so by default ("auto") a page longer than
+3 screens uses relative colours instead: seconds / the page's largest value, the most-viewed spot darkest.
 Element time, with the hit rule of Study 2 (pipelines/05_web_report.py): a sample inside one or more element
 boxes goes to the smallest of them (nested elements are not counted twice); a sample outside every box goes
 to the nearest element within 1.5 cm ("snapped", because webcam gaze is off by a few cm); the rest are
@@ -93,11 +96,16 @@ def wireframe(page: dict) -> np.ndarray:
     return img
 
 
-def render(page: dict, background: np.ndarray | None, sigma_px: float, tau: float = 1.0, opacity: float = 0.8) -> np.ndarray:
+def is_long(page: dict) -> bool:
+    return page["page_h"] > 3 * (page.get("vh") or 864)
+
+
+def render(page: dict, background: np.ndarray | None, sigma_px: float, tau: float = 1.0, opacity: float = 0.8,
+           relative: bool = False) -> np.ndarray:
     w, h = page["page_w"], page["page_h"]
     base = background if background is not None else wireframe(page)
     d = heat_grid(page["points"], w, h, sigma_px)
-    inten = 1 - np.exp(-d / tau)
+    inten = d / d.max() if relative and d.max() > 0 else 1 - np.exp(-d / tau)
     color = LUT_BGR[np.clip(np.round(inten * 255), 0, 255).astype(int)]
     alpha = np.where(d > 0.002, opacity * np.minimum(1, 0.12 + 0.88 * inten), 0.0)
     color = cv2.resize(color, (d.shape[1] * CELL, d.shape[0] * CELL), interpolation=cv2.INTER_LINEAR)[:h, :w]
@@ -147,9 +155,10 @@ def _write_csv(path: Path, rows: list[dict], fields: list[str]):
 
 
 def export(state: dict, folder: Path, tau: float = 1.0, opacity: float = 0.8, sigma_cm: float | None = None,
-           backgrounds: dict | None = None, snap_cm: float = 1.5) -> Path:
+           backgrounds: dict | None = None, snap_cm: float = 1.5, colours: str = "auto") -> Path:
     """Writes the per-page results of a session into folder/pages; returns that folder.
-    backgrounds: page id -> picture (BGR, any size) to use instead of the page's own snapshot."""
+    backgrounds: page id -> picture (BGR, any size) to use instead of the page's own snapshot.
+    colours: "absolute" (as the dashboard), "relative", or "auto" (relative for pages longer than 3 screens)."""
     out = Path(folder) / "pages"
     out.mkdir(parents=True, exist_ok=True)
     sigma_px = (sigma_cm or sigma_cm_from(state)) * px_per_cm(state)
@@ -167,7 +176,16 @@ def export(state: dict, folder: Path, tau: float = 1.0, opacity: float = 0.8, si
             bg = None if img is None else cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA)
         if bg is not None:
             cv2.imwrite(str(out / f"{stem}_page.jpg"), bg, [cv2.IMWRITE_JPEG_QUALITY, 88])
-        cv2.imwrite(str(out / f"{stem}.png"), render(page, bg, sigma_px, tau, opacity))
+        relative = colours == "relative" or (colours == "auto" and is_long(page))
+        img = render(page, bg, sigma_px, tau, opacity, relative)
+        cv2.imwrite(str(out / f"{stem}.png"), img)
+        for old in out.glob(f"{stem}_part*.png"):
+            old.unlink()
+        parts = 0
+        if is_long(page):
+            step = 2 * (page.get("vh") or 864)
+            for parts, y0 in enumerate(range(0, h, step), 1):
+                cv2.imwrite(str(out / f"{stem}_part{parts:02d}.png"), img[y0:y0 + step])
         els = element_times(page, snap_cm * px_per_cm(state))
         _write_csv(out / f"{stem}_elements.csv", els, ["tag", "text", "x", "y", "w", "h", "fixed", "seconds", "seconds_inside",
                                                         "samples", "share_pct"])
@@ -176,8 +194,9 @@ def export(state: dict, folder: Path, tau: float = 1.0, opacity: float = 0.8, si
         summary.append({"order": order, "page": page.get("name") or pid, "url": page.get("url", pid),
                         "seconds": round(sum(p[2] for p in page["points"]), 2), "samples": len(page["points"]),
                         "page_w": w, "page_h": h, "picture": "page picture" if bg is not None else "element boxes only",
+                        "colours": "relative" if relative else "absolute", "parts": parts,
                         "longest_element": f"{top['tag']}: {top['text']}" if top else "", "longest_element_s": top["seconds"] if top else "",
                         "heat_map": f"{stem}.png"})
-    _write_csv(out / "summary.csv", summary, ["order", "page", "url", "seconds", "samples", "page_w", "page_h", "picture",
+    _write_csv(out / "summary.csv", summary, ["order", "page", "url", "seconds", "samples", "page_w", "page_h", "picture", "colours", "parts",
                                               "longest_element", "longest_element_s", "heat_map"])
     return out

@@ -13,7 +13,9 @@ Both pages talk to this server over websockets. The server owns the camera and t
 the calibration from the participant page's dot events, sends calibrated gaze points to the
 participant page (which knows the scroll position and the page layout and turns them into page
 coordinates), collects those page points per page, and forwards everything to the dashboards.
-Every heat map is also saved to data_live/<start time>/session.json every 20 s and on exit.
+Every heat map is also saved to data_live/<start time>/session.json every 20 s and on exit, and the
+results of each page (heat map picture, seconds per element, gaze points) to data_live/<start time>/pages/
+(see apps/live/results.py; the dashboard's "Save page results" button saves them at once).
 """
 from __future__ import annotations
 
@@ -34,6 +36,7 @@ from fastapi.staticfiles import StaticFiles
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
+from apps.live import results  # noqa: E402
 from apps.live.adaptive import CalibrationPool  # noqa: E402
 from apps.live.engine import Camera, GazeEngine  # noqa: E402
 
@@ -50,7 +53,8 @@ async def lifespan(_app):
         t.cancel()
     if state["pages"]:
         save()
-        print(f"[live] saved {ROOT / 'data_live' / state['started'] / 'session.json'}")
+        out = export_results()
+        print(f"[live] saved {ROOT / 'data_live' / state['started'] / 'session.json'} and the page results in {out}")
 
 
 app = FastAPI(lifespan=lifespan)
@@ -115,6 +119,15 @@ def export():
     return JSONResponse(snapshot_state(with_images=False))
 
 
+@app.post("/api/save_results")
+async def save_results():
+    if not state["pages"]:
+        return JSONResponse({"ok": False, "reason": "no pages yet"})
+    save()
+    out = await asyncio.to_thread(export_results)
+    return JSONResponse({"ok": True, "folder": str(out), "pages": len(state["pages"])})
+
+
 @app.get("/video.mjpg")
 async def video():
     async def frames():
@@ -170,11 +183,22 @@ def save():
     (folder / "session.json").write_text(json.dumps(snapshot_state(with_images=False)), encoding="utf-8")
 
 
+def export_results():
+    """Per-page results (heat map pictures, element times, points) into the session folder's pages/."""
+    copy = {**state, "pages": {pid: {**p, "points": list(p["points"])} for pid, p in state["pages"].items()}}
+    return results.export(copy, ROOT / "data_live" / state["started"])
+
+
 async def autosave():
+    exported = None
     while True:
         await asyncio.sleep(20)
         if state["pages"]:
             save()
+            mark = sum(len(p["points"]) for p in state["pages"].values()), len(state["pages"])
+            if mark != exported:                       # page results only when something changed
+                await asyncio.to_thread(export_results)
+                exported = mark
 
 
 async def stats():

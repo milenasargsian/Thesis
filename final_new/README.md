@@ -164,7 +164,7 @@ UniGaze and ETH-XGaze from Hugging Face, the MediaPipe face model from Google.
 
 ### Step 4 — Check that everything works
 
-Run from the `gaze-thesis` folder. The first should print `12 passed` (8 checks of the maths and the session parser, 4 of the live demo); the second uses your webcam for 20 frames.
+Run from the `gaze-thesis` folder. The first should print `13 passed` (8 checks of the maths and the session parser, 5 of the live demo); the second uses your webcam for 20 frames.
 
 ```bash
 python -m pytest -q tests
@@ -537,9 +537,13 @@ visited twice keeps one heat map that goes on growing.
 | `..._page.jpg` | the page picture alone, so the map can be drawn again later |
 | `..._elements.csv` | seconds of gaze on each element, longest first; `seconds_inside` = inside the box |
 | `..._points.csv` | every usable gaze sample: page x and y in pixels, duration in seconds |
+| `..._part01.png`, ... | a page longer than 3 screens, also cut into parts of 2 screens (easier to view) |
 
 The heat map uses the dashboard's settings (darkening speed 1 s, opacity 0.8, spot size = the accuracy on
-the check dots). Element times use the hit rule of Study 2: a sample inside nested boxes goes to the
+the check dots). On a page longer than 3 screens the viewing time is spread so thin that these colours stay
+pale, so such pages use relative colours (the page's most-viewed spot is darkest; `colours` in
+`summary.csv` says which). The same happens in the heat map panel next to the web app; on the dashboard,
+tick "colours relative to the page's most-viewed spot". Element times use the hit rule of Study 2: a sample inside nested boxes goes to the
 smallest one, a sample outside every box goes to the nearest element within 1.5 cm, the rest count as
 "(no element)". With 1.5 to 2.5 cm of error, element times are reliable for large elements (cards, table
 rows, banners), not for single words or small buttons.
@@ -551,6 +555,7 @@ existed:
 python tools/live_results.py data_live/20261220_224742
 python tools/live_results.py data_live/20261220_224742 --shoot
 python tools/live_results.py data_live/20261220_224742 --tau 2 --sigma-cm 1.0
+python tools/live_results.py data_live/20261220_224742 --colours relative
 ```
 
 `--shoot` photographs the pages that have no saved picture (older sessions), opening each page of the demo

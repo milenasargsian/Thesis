@@ -1,0 +1,2 @@
+order,page,url,seconds,samples,page_w,page_h,picture,colours,parts,longest_element,longest_element_s,heat_map
+1,Home page,/webapps/mobilecentre/index.html,20.45,103,937,20203,page picture,relative,12,img: ,2.4,01_home-page.png
