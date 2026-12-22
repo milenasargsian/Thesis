@@ -1,0 +1,31 @@
+tag,text,x,y,w,h,fixed,seconds,seconds_inside,samples,share_pct
+div,› Help and support,32,87,873,19,False,1.246,0.859,9,10.8
+h1,Help and support,32,112,873,49,False,0.862,0.468,7,7.5
+p,"Bring it to the store within 14 days, undamaged and in its o",51,475,835,23,False,0.829,0.683,6,7.2
+summary,How long does delivery take?,51,498,835,23,False,0.819,0.819,6,7.1
+summary,How do I return a product?,51,435,835,23,False,0.663,0.125,5,5.8
+p,"1–2 working days in Yerevan, 3–5 days in other regions.",51,537,835,23,False,0.658,0.658,4,5.7
+textarea,Your message,55,950,594,110,False,0.538,0.272,4,4.7
+td,Monday–Friday,32,1277,305,47,False,0.505,0.505,3,4.4
+th,Phone and chat,589,1231,315,47,False,0.497,0.497,4,4.3
+h3,Questions,32,372,873,35,False,0.496,0.327,3,4.3
+p,"Answers to common questions, and three ways to reach us.",32,167,873,25,False,0.437,0.237,3,3.8
+td,10:00–20:00,338,1277,252,47,False,0.422,0.422,4,3.7
+div,Average reply in 3 minutes,329,210,279,118,False,0.328,0.328,2,2.9
+h3,Write to us,32,769,873,35,False,0.327,0.0,2,2.8
+h3,Opening hours,32,1182,873,35,False,0.298,0.171,2,2.6
+div,"12 Example Street, Yerevan",626,210,279,118,False,0.262,0.262,2,2.3
+th,Day,32,1231,305,47,False,0.248,0.248,2,2.2
+td,Saturday,32,1324,305,47,False,0.239,0.239,2,2.1
+input,Your name,55,840,594,45,False,0.2,0.2,1,1.7
+a,Support,372,18,59,31,True,0.188,0.0,2,1.6
+a,Laptops,221,18,56,31,True,0.171,0.0,1,1.5
+strong,Call us,53,230,237,26,False,0.17,0.17,1,1.5
+p,Verify your university e-mail address at checkout to save an,51,726,835,23,False,0.165,0.165,1,1.4
+th,Store,338,1231,252,47,False,0.155,0.155,1,1.3
+summary,What does the warranty cover?,51,624,835,23,False,0.151,0.151,1,1.3
+strong,Visit the store,647,230,237,26,False,0.14,0.14,1,1.2
+summary,How do I get the student discount?,51,687,835,23,False,0.138,0.138,1,1.2
+p,"Yes, 6 or 12 monthly payments with partner banks, subject to",51,600,835,23,False,0.126,0.126,1,1.1
+strong,Chat,350,230,237,26,False,0.124,0.124,1,1.1
+td,10:00–18:00,338,1324,252,47,False,0.106,0.106,1,0.9

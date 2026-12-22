@@ -1,0 +1,26 @@
+tag,text,x,y,w,h,fixed,seconds,seconds_inside,samples,share_pct
+a,Phones 4 models from 129 000 AMD,255,461,205,194,False,4.358,4.358,48,13.0
+a,Vela Pro 389 000 AMD ★★★★★ 4.7,255,748,205,217,False,3.645,3.645,28,10.8
+input,your@email.com,223,1233,537,47,False,3.4,1.818,27,10.1
+p,"New laptops and phones for study and work, with free deliver",70,229,427,52,False,2.88,2.144,25,8.6
+div,Return any product undamaged in its original box.,329,1057,279,113,False,2.572,1.925,23,7.6
+h3,Shop by category,32,413,873,35,False,2.11,1.129,21,6.3
+a,Aster 14 349 000 AMD ★★★★☆ 4.2,477,748,205,217,False,2.001,1.656,17,5.9
+h3,Why buy at Halden,32,1009,873,35,False,1.962,1.395,19,5.8
+a,Kite 5 129 000 AMD ★★★★☆ 4.1,700,748,205,217,False,1.625,1.625,14,4.8
+a,Lumen Air 13 459 000 AMD ★★★★★ 4.6,32,748,205,217,False,1.502,1.267,11,4.5
+div,Save an extra 5% with a university e-mail address.,626,1057,279,113,False,1.049,1.049,9,3.1
+div,Orders before 16:00 arrive the next working day.,32,1057,279,113,False,1.006,0.671,8,3.0
+svg,laptop and phone,525,128,342,220,False,0.866,0.483,9,2.6
+a,"Help and support Returns, delivery, contact",700,461,205,194,False,0.821,0.757,8,2.4
+h1,Winter sale: up to 13% off laptops,70,127,427,92,False,0.737,0.535,7,2.2
+a,Shop laptops,70,301,143,47,False,0.624,0.389,5,1.9
+a,Laptops 4 models from 349 000 AMD,32,461,205,194,False,0.623,0.312,4,1.9
+strong,14-day returns,348,1076,241,25,False,0.589,0.589,6,1.8
+h3,Popular this week,32,699,873,35,False,0.249,0.249,2,0.7
+strong,Get our weekly deals,55,1245,156,23,False,0.249,0.104,2,0.7
+a,Laptops,222,18,56,31,True,0.189,0.189,2,0.6
+button,Subscribe,772,1234,110,45,False,0.188,0.188,1,0.6
+strong,Free delivery in Yerevan,51,1076,241,25,False,0.152,0.152,1,0.5
+svg,audio,498,482,56,56,False,0.134,0.0,1,0.4
+a,Contact,212,1375,44,19,False,0.103,0.0,1,0.3

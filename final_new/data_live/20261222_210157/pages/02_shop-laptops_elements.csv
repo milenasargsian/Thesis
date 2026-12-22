@@ -1,0 +1,68 @@
+tag,text,x,y,w,h,fixed,seconds,seconds_inside,samples,share_pct
+div,One year of accidental damage cover for 19 000 AMD.,525,1481,380,189,False,2.57,0.713,20,6.1
+h3,What customers say,32,1481,465,35,False,2.447,1.182,19,5.8
+td,1.6 kg,223,1296,140,47,False,2.129,2.003,16,5.1
+td,2 years,364,1390,192,47,False,1.659,1.205,12,4.0
+td,3 years,745,1390,160,47,False,1.636,0.299,12,3.9
+td,8 cores,364,1110,192,47,False,1.372,1.372,9,3.3
+td,512 GB,223,1203,140,47,False,1.344,1.344,10,3.2
+td,10 cores,745,1110,160,47,False,1.201,0.406,8,2.9
+p,Four laptops our team recommends for students this semester.,32,167,873,25,False,1.199,0.823,9,2.9
+td,16 GB,364,1157,192,47,False,1.195,1.195,9,2.8
+td,1 year,223,1390,140,47,False,1.185,0.951,9,2.8
+td,15 h,364,1250,192,47,False,1.152,1.152,9,2.7
+td,32 GB,745,1157,160,47,False,1.12,0.435,8,2.7
+td,12 h,745,1250,160,47,False,1.057,0.774,8,2.5
+td,14″,223,1343,140,47,False,0.98,0.98,8,2.3
+td,512 GB,364,1203,192,47,False,0.967,0.967,7,2.3
+td,1.1 kg,364,1296,192,47,False,0.942,0.942,8,2.2
+h3,Questions,32,2063,873,35,False,0.935,0.405,7,2.2
+div,"Ani, student · Lumen Air 13",51,1648,427,19,False,0.917,0.422,7,2.2
+td,12 cores,555,1110,189,47,False,0.871,0.871,6,2.1
+p,“The Lumen Air lasts a full day of lectures and weighs almos,51,1585,427,46,False,0.867,0.277,6,2.1
+td,1.7 kg,745,1296,160,47,False,0.703,0.265,5,1.7
+div,WINTER13,776,236,106,33,False,0.657,0.0,5,1.6
+td,32 GB,555,1157,189,47,False,0.63,0.63,5,1.5
+td,7 h,555,1250,189,47,False,0.624,0.624,5,1.5
+span,Offer ends Sunday. Discount already applied to marked prices,55,256,439,22,False,0.623,0.094,5,1.5
+td,6 cores,223,1110,140,47,False,0.556,0.556,4,1.3
+td,16 GB,223,1157,140,47,False,0.549,0.549,4,1.3
+h2,Aster 14,51,497,166,32,False,0.513,0.164,4,1.2
+a,Phones,300,18,52,31,True,0.481,0.326,3,1.1
+div,459 000,274,588,166,81,False,0.479,0.173,4,1.1
+td,619 000,745,1064,160,47,False,0.469,0.469,3,1.1
+td,9 h,223,1250,140,47,False,0.453,0.311,3,1.1
+button,Choose this laptop,274,834,166,46,False,0.435,0.0,3,1.0
+svg,Tessera 16 laptop,720,369,166,120,False,0.429,0.291,3,1.0
+td,2 years,555,1390,189,47,False,0.405,0.139,3,1.0
+td,529 000,555,1064,189,47,False,0.403,0.403,3,1.0
+li,512 GB storage,292,727,148,22,False,0.402,0.248,3,1.0
+td,1 TB,555,1203,189,47,False,0.376,0.376,3,0.9
+h2,Tessera 16,720,497,166,32,False,0.314,0.156,2,0.7
+strong,Winter sale: up to 13% off selected laptops,55,227,403,26,False,0.3,0.205,4,0.7
+div,Free delivery · 2-year warranty,497,888,166,17,False,0.267,0.175,2,0.6
+div,Sponsored,545,1501,340,16,False,0.266,0.266,2,0.6
+td,1 TB,745,1203,160,47,False,0.264,0.139,2,0.6
+div,4.4 (167 reviews),497,537,166,44,False,0.255,0.125,2,0.6
+div,Free delivery · 2-year warranty,274,888,166,17,False,0.233,0.0,2,0.6
+td,1.9 kg,555,1296,189,47,False,0.233,0.233,2,0.6
+div,"David, designer · Corvo Pro 15",51,1816,427,19,False,0.232,0.108,2,0.6
+h3,Compare all specifications,32,968,873,35,False,0.219,0.219,2,0.5
+button,Verify,544,1869,73,40,False,0.188,0.0,1,0.4
+li,"6-core processor, 16 GB memory",69,641,148,44,False,0.175,0.175,2,0.4
+td,349 000,223,1064,140,47,False,0.156,0.156,1,0.4
+p,"1–2 working days in Yerevan, 3–5 days in other regions.",51,2292,835,23,False,0.156,0.156,1,0.4
+h1,Choose a laptop for study and work,32,112,873,49,False,0.154,0.154,2,0.4
+summary,Can I return a laptop?,51,2127,835,23,False,0.14,0.14,1,0.3
+div,Editor's choice,720,336,108,25,False,0.137,0.0,1,0.3
+div,4.2 (512 reviews),51,537,166,44,False,0.136,0.136,1,0.3
+li,"8-core processor, 16 GB memory",292,682,148,44,False,0.134,0.0,1,0.3
+div,4.6 (208 reviews),274,537,166,44,False,0.126,0.126,1,0.3
+p,"Yes, 6 or 12 monthly payments with partner banks, subject to",51,2229,835,23,False,0.125,0.125,1,0.3
+div,4.8 (94 reviews),720,537,166,44,False,0.124,0.0,1,0.3
+summary,How long does delivery take?,51,2253,835,23,False,0.124,0.124,1,0.3
+button,Add cover,545,1612,101,38,False,0.123,0.123,1,0.3
+p,"“Aster 14 is good value. The screen could be brighter, but f",51,1921,427,46,False,0.111,0.0,1,0.3
+td,16″,745,1343,160,47,False,0.108,0.108,1,0.3
+th,Specification,32,1017,191,47,False,0.106,0.106,1,0.3
+div,Sale −13%,274,336,84,25,False,0.094,0.094,1,0.2

@@ -1,0 +1,5 @@
+order,page,url,seconds,samples,page_w,page_h,picture,colours,parts,longest_element,longest_element_s,heat_map
+1,Home,/webapps/halden-shop/index.html,33.63,299,937,1463,page picture,absolute,0,a: Phones 4 models from 129 000 AMD,4.358,01_home.png
+2,Shop laptops,/webapps/halden-shop/laptops.html,41.93,317,937,2455,page picture,absolute,0,div: One year of accidental damage cover for 19 000 AMD.,2.57,02_shop-laptops.png
+3,Phones,/webapps/halden-shop/phones.html,19.45,146,937,1725,page picture,absolute,0,h2: Kite 5,2.042,03_phones.png
+4,Support,/webapps/halden-shop/support.html,11.51,83,937,1582,page picture,absolute,0,div: › Help and support,1.246,04_support.png
