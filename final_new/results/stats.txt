@@ -22,11 +22,11 @@ Pairwise Wilcoxon signed-rank, Holm-adjusted p (* = p < .05):
                 ethxgaze vs webeyetrack            median diff -0.00  p = 1
                  unigaze vs webeyetrack            median diff +0.19  p = 1
 
-## Fusion of top-3 models (unigaze, ethxgaze, l2cs; chosen by calibration CV error)
+## Fusion of top-2 models (unigaze, ethxgaze; chosen by calibration CV error)
   'Best single model' = unigaze: best calibration CV error, chosen before looking at test dots.
-  Fusion network < UniGaze (b16_joint)?  median diff +0.76 deg, one-sided Wilcoxon p = 0.9385
-  Inverse-error weights < UniGaze (b16_joint)?  median diff +0.07 deg, one-sided Wilcoxon p = 0.8398
-  Plain average < UniGaze (b16_joint)?  median diff +0.33 deg, one-sided Wilcoxon p = 0.9126
+  Fusion network < UniGaze (b16_joint)?  median diff +0.61 deg, one-sided Wilcoxon p = 0.9243
+  Inverse-error weights < UniGaze (b16_joint)?  median diff +0.05 deg, one-sided Wilcoxon p = 0.6333
+  Plain average < UniGaze (b16_joint)?  median diff +0.06 deg, one-sided Wilcoxon p = 0.7153
 
 ## H6: disagreement vs error
-  Spearman rho per participant: median +0.25 (n = 11); one-sample Wilcoxon rho > 0: p = 0.02686
+  Spearman rho per participant: median +0.06 (n = 12); one-sample Wilcoxon rho > 0: p = 0.2593

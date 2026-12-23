@@ -1,17 +1,17 @@
 # Gaze model comparison
 
-11 participant(s). Calibration: 9 dots; test: 16 different dots; drift: probe dots over the session. Errors in degrees of visual angle; each participant averaged first; 95% bootstrap CI over participants.
+12 participant(s). Calibration: 9 dots; test: 16 different dots; drift: probe dots over the session. Errors in degrees of visual angle; each participant averaged first; 95% bootstrap CI over participants.
 
 ## Six models
 
 | Model | Accuracy (°) | 95% CI low | 95% CI high | Raw (°) | Precision S2S (°) | Face found | ms / frame | Drift (°/min) | Calib. CV (°) |
 |---|---|---|---|---|---|---|---|---|---|
-| WebEyeTrack | 3.99 | 3.12 | 4.90 | 4.91 | 4.16 | 78% | 95 | +0.303 | 7.56 |
-| UniGaze (b16_joint) | 4.08 | 3.45 | 4.74 | 6.10 | 4.17 | 100% | 295 | +0.006 | 5.58 |
-| ETH-XGaze (ptgaze) | 4.33 | 3.61 | 5.04 | 7.42 | 5.06 | 100% | 57 | +0.259 | 5.85 |
+| WebEyeTrack | 3.85 | 3.02 | 4.74 | 4.95 | 4.08 | 78% | 102 | +0.268 | 7.24 |
+| UniGaze (b16_joint) | 4.20 | 3.56 | 4.83 | 6.18 | 3.99 | 100% | 317 | +0.018 | 6.03 |
+| ETH-XGaze (ptgaze) | 4.48 | 3.74 | 5.18 | 7.41 | 4.88 | 100% | 61 | +0.272 | 6.31 |
 | L2CS-Net | 4.98 | 4.29 | 5.63 | 13.00 | 4.43 | 100% | 426 | +0.286 | 6.94 |
-| EyeTrax | 5.93 | 4.29 | 7.54 | – | 2.54 | 78% | 14 | +1.647 | 6.96 |
-| GazeTracking (+MediaPipe face box) | 6.02 | 4.55 | 7.77 | – | 5.85 | 47% | 102 | -0.244 | 9.71 |
+| EyeTrax | 5.75 | 4.28 | 7.33 | – | 2.50 | 78% | 14 | +1.486 | 6.69 |
+| GazeTracking | 5.89 | 4.55 | 7.56 | – | 6.10 | 45% | 98 | -0.177 | 9.41 |
 
 *Raw*: the same accuracy measure without calibration (angle models: their gaze ray meets the screen; WebEyeTrack: its own screen point). Models without a raw output show –.
 
@@ -21,17 +21,16 @@
 
 ![drift](fig_drift.png)
 
-## Fusion (top-3: UniGaze (b16_joint), ETH-XGaze (ptgaze), L2CS-Net)
+## Fusion (top-2: UniGaze (b16_joint), ETH-XGaze (ptgaze))
 
 | Method | Error (°) | 95% CI low | 95% CI high | Participants |
 |---|---|---|---|---|
-| Oracle (upper bound) | 3.29 | 2.76 | 3.81 | 11 |
-| UniGaze (b16_joint) | 4.08 | 3.45 | 4.74 | 11 |
-| Inverse-error weights | 4.18 | 3.53 | 4.79 | 11 |
-| Plain average | 4.27 | 3.62 | 4.87 | 11 |
-| ETH-XGaze (ptgaze) | 4.33 | 3.61 | 5.04 | 11 |
-| Fusion network | 4.51 | 3.69 | 5.39 | 11 |
-| L2CS-Net | 4.98 | 4.29 | 5.63 | 11 |
+| Oracle (upper bound) | 3.77 | 3.14 | 4.39 | 12 |
+| UniGaze (b16_joint) | 4.20 | 3.56 | 4.83 | 12 |
+| Inverse-error weights | 4.24 | 3.58 | 4.88 | 12 |
+| Plain average | 4.27 | 3.59 | 4.90 | 12 |
+| ETH-XGaze (ptgaze) | 4.48 | 3.74 | 5.18 | 12 |
+| Fusion network | 4.84 | 3.98 | 5.82 | 12 |
 
 ![fusion](fig_fusion.png)
 
@@ -64,12 +63,12 @@ Pairwise Wilcoxon signed-rank, Holm-adjusted p (* = p < .05):
                 ethxgaze vs webeyetrack            median diff -0.00  p = 1
                  unigaze vs webeyetrack            median diff +0.19  p = 1
 
-## Fusion of top-3 models (unigaze, ethxgaze, l2cs; chosen by calibration CV error)
+## Fusion of top-2 models (unigaze, ethxgaze; chosen by calibration CV error)
   'Best single model' = unigaze: best calibration CV error, chosen before looking at test dots.
-  Fusion network < UniGaze (b16_joint)?  median diff +0.76 deg, one-sided Wilcoxon p = 0.9385
-  Inverse-error weights < UniGaze (b16_joint)?  median diff +0.07 deg, one-sided Wilcoxon p = 0.8398
-  Plain average < UniGaze (b16_joint)?  median diff +0.33 deg, one-sided Wilcoxon p = 0.9126
+  Fusion network < UniGaze (b16_joint)?  median diff +0.61 deg, one-sided Wilcoxon p = 0.9243
+  Inverse-error weights < UniGaze (b16_joint)?  median diff +0.05 deg, one-sided Wilcoxon p = 0.6333
+  Plain average < UniGaze (b16_joint)?  median diff +0.06 deg, one-sided Wilcoxon p = 0.7153
 
 ## H6: disagreement vs error
-  Spearman rho per participant: median +0.25 (n = 11); one-sample Wilcoxon rho > 0: p = 0.02686
+  Spearman rho per participant: median +0.06 (n = 12); one-sample Wilcoxon rho > 0: p = 0.2593
 ```
